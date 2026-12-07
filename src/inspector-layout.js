@@ -12,7 +12,7 @@ export function equipmentInspectorSummary(item,layout,motor='해당 없음',cycl
  }
  if(['asrs','stackerCrane'].includes(item?.type)){
   const p=item.parameters||{},cells=Math.max(1,Number(p.rows)||1)*Math.max(1,Number(p.columns)||1)*Math.max(1,Number(p.levels)||1);
-  return{typeLabel:equipmentLabels[item.type],metrics:[{label:'CELL 수',value:String(cells)},{label:'STACKER 수',value:String(Math.max(1,Number(p.stackerCount)||1))},{label:'명목 Cycle',value:`${Number(cycle).toFixed(2)}s`}]};
+  return{typeLabel:equipmentLabels[item.type],metrics:[{label:'CELL 수',value:String(cells)},{label:'운전 STACKER 수',value:String(Math.max(1,Number(p.productTypes)||3))},...(p.stackerCount!=null?[{label:'저장 STACKER 설정',value:String(p.stackerCount)}]:[]),{label:'명목 Cycle',value:`${Number(cycle).toFixed(2)}s`}]};
  }
  return{typeLabel:equipmentLabels[item?.type]||String(item?.type||'EQUIPMENT').replaceAll('_',' ').toUpperCase(),metrics:[{label:'Motor',value:motor},{label:'Cycle',value:`${Number(cycle).toFixed(2)}s`},{label:'현재 물류',value:'-',dynamic:'cargo'}]};
 }

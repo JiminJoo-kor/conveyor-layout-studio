@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-07",
+  "phase": 5,
+  "title": "UI, measured operating time and bottleneck diagnostics",
+  "status": "Equipment-level measured analysis implemented and locally verified",
+  "changes": [
+    "Accumulate exclusive fault, active, waiting, stored and idle equipment-seconds on the fixed simulation timestep.",
+    "Keep bounded per-equipment aggregates independently of retained event history; reset with the simulation.",
+    "Display stable equipment IDs, current state, occupancy, known wait countdown, total state times and cumulative wait causes.",
+    "Rank measured waiting/fault loss separately from nominal CT design sensitivity; do not label waiting machines as proven root causes.",
+    "Refresh unchanged wait diagnostics so countdown values do not remain stale; preserve wait-start time without duplicate events.",
+    "Include the same measured aggregates in simulation reports and detailed diagnostic logs.",
+    "Relabel completed-output UPH and 8/12-hour extrapolations as measured conversions rather than independent forecasts."
+  ],
+  "verification": {
+    "passed": 735,
+    "failed": 0,
+    "newTests": 7,
+    "syntaxFiles": 101,
+    "diffCheck": "passed",
+    "browser": "Local preview: loaded three-line/two-stacker fixture, played, paused and expanded bottleneck analysis. At 65.34 simulated seconds each equipment row totaled 65.34 seconds. B inbound station showed 59.20 waiting seconds with shared-resource, mode and handoff causes separated. No console errors.",
+    "regressions": ["No parallel-cargo multiplication", "Stored inventory versus blocked time", "Completed mobile return versus active motion", "Held stack waiting", "Aggregate persistence after event trimming", "Reset", "Playback chunk equivalence", "Countdown refresh", "Escaped user-provided names"]
+  },
+  "limitations": [
+    "Fixed-step samples can differ from exact transition instants by one integration step.",
+    "States are exclusive at equipment level: fault precedes active, waiting, stored and idle. A warehouse performing one task while another line waits is active; per-stacker lost-time attribution is not included.",
+    "When multiple blocked cargo causes coexist, the first resident wait cause represents that equipment interval; these are not per-cargo waiting seconds.",
+    "Idle does not prove upstream starvation. Waiting rank does not prove the downstream root cause or a throughput improvement.",
+    "No physical HW safety certification or field CT validation was performed. Full 2D/3D/log correspondence and long-run load testing remain in the integrated verification stage."
+  ],
+  "deployment": "Deferred until integrated verification; unrelated pending DWG changes preserved."
+}

@@ -1,3 +1,4 @@
+import {operatingAnalysis} from './operating-analysis.js';
 import { validateFlowGraph } from './flow-graph.js';
 import { cadDuration, equipmentLengthMeters } from './engine.js';
 import {buildWhatIfScenarios,estimateLayoutEnergy,explainBottleneck} from './decision-support.js';
@@ -15,5 +16,5 @@ export function buildSimulationReport(layout,engine,targetUph=0){
   rows.forEach(row=>row.bottleneck=maxCt>0&&row.ct===maxCt);
   const kpis=engine.getKpis(),realizable=kpis.throughput||0,target=Number(targetUph)||realizable;
   const bottleneckAnalysis=explainBottleneck(rows),whatIf=buildWhatIfScenarios(rows,realizable),energy=estimateLayoutEnergy(layout,{hours:8,utilization:Number(kpis?.utilization?.asrs)||.65});
-  return{corrections,topology:(layout.cadSchematic?.edges||[]).filter(edge=>byId.has(edge.from)&&byId.has(edge.to)).map(edge=>`${name(byId.get(edge.from))} [${edge.fromPort||'자동 출구'}] → ${name(byId.get(edge.to))} [${edge.toPort||'자동 입구'}]`),timingBasis:'명목 단독 운전 시간 — 실제 대기·병렬·인터락 CT는 완료 물류 KPI를 참조',rows,kpis,targetUph:target,realizableUph:realizable,eightHours:realizable*8,twelveHours:realizable*12,bottleneckAnalysis,whatIf,energy};
+  return{operatingAnalysis:operatingAnalysis(engine.state,layout.equipment),corrections,topology:(layout.cadSchematic?.edges||[]).filter(edge=>byId.has(edge.from)&&byId.has(edge.to)).map(edge=>`${name(byId.get(edge.from))} [${edge.fromPort||'자동 출구'}] → ${name(byId.get(edge.to))} [${edge.toPort||'자동 입구'}]`),timingBasis:'명목 단독 운전 시간 — 실제 대기·병렬·인터락 CT는 완료 물류 KPI를 참조',rows,kpis,targetUph:target,realizableUph:realizable,eightHours:realizable*8,twelveHours:realizable*12,bottleneckAnalysis,whatIf,energy};
 }

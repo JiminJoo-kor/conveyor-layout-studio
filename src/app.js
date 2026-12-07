@@ -333,7 +333,15 @@ function updatePlaybackValue(){const value=`${$('playback').value}×`;$('playbac
 $('playback').addEventListener('input',updatePlaybackValue);updatePlaybackValue();
 const speedControl=document.createElement('div');speedControl.className='quick-speed-control';
 speedControl.innerHTML='<span>재생 속도</span><button type="button" aria-label="재생 속도 1배 낮추기">−</button><output aria-live="polite"></output><button type="button" aria-label="재생 속도 1배 높이기">＋</button>';
-quickActions.append(speedControl);$('playback').step='1';
+const runSettingsBar=document.createElement('section');runSettingsBar.className='visible-run-settings';runSettingsBar.setAttribute('aria-label','시뮬레이션 운전 설정');
+runSettingsBar.append(speedControl);
+const durationLabel=document.createElement('label');durationLabel.append('실행 시간 ',$('simDuration'),' 초');$('simDuration').step='1';runSettingsBar.append(durationLabel);
+const elapsedLabel=document.createElement('span');elapsedLabel.append('경과 시간 ',$('simTime'));runSettingsBar.append(elapsedLabel);
+const durationHelp=document.createElement('small');durationHelp.textContent='시뮬레이션 시간 기준 · 3600초 = 1시간 · 설정 시간에 자동 종료';runSettingsBar.append(durationHelp);
+document.querySelector('.canvas-card .section-head').after(runSettingsBar);
+$('simDuration').addEventListener('change',()=>{const duration=Math.max(1,Math.round(Number($('simDuration').value)||600));$('simDuration').value=duration;layout.simulationParams={...(layout.simulationParams||{}),simDuration:duration};engine.params.simDuration=duration;});
+$('simDuration').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();$('simDuration').dispatchEvent(new Event('change'));$('simDuration').blur();}});
+$('playback').step='1';
 const speedButtons=speedControl.querySelectorAll('button');
 function syncQuickSpeed(){const speed=Number($('playback').value);speedControl.querySelector('output').textContent=speed+'배속';speedButtons[0].disabled=speed<=Number($('playback').min);speedButtons[1].disabled=speed>=Number($('playback').max);topRunControls.querySelector('[data-top-speed]').textContent=speed+'×';}
 speedButtons.forEach((button,index)=>button.addEventListener('click',()=>{$('playback').value=String(Math.max(Number($('playback').min),Math.min(Number($('playback').max),Number($('playback').value)+(index?1:-1))));$('playback').dispatchEvent(new Event('input'));}));

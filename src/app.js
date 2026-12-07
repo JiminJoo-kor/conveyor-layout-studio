@@ -334,8 +334,9 @@ $('playback').addEventListener('input',updatePlaybackValue);updatePlaybackValue(
 const speedControl=document.createElement('div');speedControl.className='quick-speed-control';
 speedControl.innerHTML='<span>재생 속도</span><button type="button" aria-label="재생 속도 1배 낮추기">−</button><output aria-live="polite"></output><button type="button" aria-label="재생 속도 1배 높이기">＋</button>';
 const runSettingsBar=document.createElement('section');runSettingsBar.className='visible-run-settings';runSettingsBar.setAttribute('aria-label','시뮬레이션 운전 설정');
+document.querySelector('.canvas-card .section-head').after(runSettingsBar);
 runSettingsBar.append(speedControl);
-const durationLabel=document.createElement('label');durationLabel.append('실행 시간 ',$('simDuration'),' 초');$('simDuration').step='1';runSettingsBar.append(durationLabel);
+const durationLabel=document.createElement('label');runSettingsBar.append(durationLabel);durationLabel.append('실행 시간 ',$('simDuration'),' 초');$('simDuration').step='1';
 const elapsedLabel=document.createElement('span');elapsedLabel.append('경과 시간 ',$('simTime'));runSettingsBar.append(elapsedLabel);
 const durationHelp=document.createElement('small');durationHelp.textContent='시뮬레이션 시간 기준 · 3600초 = 1시간 · 설정 시간에 자동 종료';runSettingsBar.append(durationHelp);
 document.querySelector('.canvas-card .section-head').after(runSettingsBar);

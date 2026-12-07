@@ -1,3 +1,4 @@
+import {mountLayoutWindow} from './layout-window.js';
 import {openDrawingViewer} from './drawing-viewer.js';
 import {autoPlaceCad,cadExecutionBlockers} from './cad-auto-layout.js';
 import {mountCadBridgeControl,isCadBridgeConnected,autoConnectCadBridge} from './cad-bridge-client.js';
@@ -137,6 +138,7 @@ const appendActionControl=(parent,id)=>{const control=$(id);if(control)parent.ap
 const actionState=document.createElement('span');actionState.id='workspaceActionState';actionState.className='workspace-action-state';actionState.textContent=workspaceActionStatus({projectEmpty:true});
 const quickActions=document.createElement('div');quickActions.className='workspace-action-group workspace-action-quick';quickActions.setAttribute('role','group');quickActions.setAttribute('aria-label','빠른 작업');quickActions.append(Object.assign(document.createElement('span'),{className:'action-group-title',textContent:'빠른 작업'}));for(const id of workspaceActionGroups.quick)appendActionControl(quickActions,id);quickActions.append(actionState);layoutActions.append(quickActions);
 const drawingViewerButton=document.createElement('button');drawingViewerButton.id='openDrawingViewer';drawingViewerButton.textContent='도면 확인 · 확대';drawingViewerButton.onclick=()=>openDrawingViewer(layout);quickActions.append(drawingViewerButton);quickActions.append($('cadViewToggle'));
+mountLayoutWindow(quickActions,()=>({layout,state:engine.state,renderer}),()=>toggleRun());
 const quickPlay=document.createElement('button');quickPlay.id='quickPlay';quickPlay.textContent='▶ 재생 / 일시정지';quickPlay.onclick=()=>toggleRun();quickActions.prepend(quickPlay);
 const moreActions=document.createElement('details');moreActions.className='workspace-action-more';moreActions.innerHTML='<summary>가져오기 · 저장 · 보기</summary>';const moreBody=document.createElement('div');moreBody.className='workspace-action-more-body';for(const groupSpec of workspaceActionGroups.more){const group=document.createElement('div');group.className='workspace-action-group';group.setAttribute('role','group');group.setAttribute('aria-label',groupSpec.title);group.append(Object.assign(document.createElement('span'),{className:'action-group-title',textContent:groupSpec.title}));for(const id of groupSpec.ids)appendActionControl(group,id);moreBody.append(group);}moreActions.append(moreBody);layoutActions.append(moreActions);
 $('openEditorTools').addEventListener('click',()=>{$('editorToggle').click();document.querySelector('.canvas-card')?.scrollIntoView({block:'start'});});

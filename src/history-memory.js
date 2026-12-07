@@ -8,7 +8,7 @@ export function appendHistory(state,key,record){
  const removed=list.splice(0,Math.max(128,list.length-limit));archive[key]+=removed.length;
  for(const entry of removed){
   if(key==='completedProducts'){archive.cycleTimeSum+=Number(entry.cycleTime)||0;archive.completedBoxes+=entry.boxCount??entry.stackLayers?.length??1;}
-  if(key==='events'){const field=metrics[entry.type];if(field){const k=eventKey(entry.type,entry[field],field);archive.eventCounts[k]=(archive.eventCounts[k]||0)+1;}archive.lastPrunedEventTime=entry.t;}
+  if(key==='events'){const field=metrics[entry.type];if(field){const k=eventKey(entry.type,entry.type==='asrs-handoff-complete'?(entry.throughputLine||entry[field]):entry[field],field);archive.eventCounts[k]=(archive.eventCounts[k]||0)+1;}archive.lastPrunedEventTime=entry.t;}
  }
 }
 export const historyCount=(state,key)=>(state?.[key]?.length||0)+(state?.historySummary?.[key]||0);

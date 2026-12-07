@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>브라우저 부하 검증</title>
+<style>body{margin:0;background:#071b2a;color:#e0f4ff;font:14px/1.4 system-ui}header{padding:12px;display:flex;gap:16px;align-items:center}button{padding:8px;background:#15394c;color:white;border:1px solid #5ad5ed}iframe{width:100%;height:calc(100vh - 140px);border:0}pre{margin:4px 12px;white-space:pre-wrap;font:12px/1.4 monospace;max-height:65px;overflow:auto}</style>
+<header><b>브라우저 부하 검증</b><button id="start">측정 시작</button><button id="stop">측정 종료</button><button id="save">측정 JSON 저장</button><span id="status">대기</span></header>
+<pre id="latest">아래 시뮬레이터에서 합성 레이아웃을 열고 재생합니다. JS 힙은 브라우저 지원 시에만 표시됩니다. 전체 브라우저·GPU 메모리와 다르며 강제 GC는 수행하지 않습니다.</pre>
+<iframe id="app" title="검증 시뮬레이터" src="../../index.html"></iframe>
+<script type="module">
+const frame=document.querySelector('#app'),samples=[];let timer=null,started=0;
+function sample(){try{const doc=frame.contentDocument,memory=frame.contentWindow.performance.memory;const row={wallSeconds:(performance.now()-started)/1000,jsHeapBytes:memory?.usedJSHeapSize??null,heapLimitBytes:memory?.jsHeapSizeLimit??null,domNodes:doc.querySelectorAll('*').length,canvases:doc.querySelectorAll('canvas').length};samples.push(row);if(samples.length>720)samples.shift();document.querySelector('#latest').textContent=JSON.stringify(row);document.querySelector('#status').textContent=`${samples.length}회 측정 · ${memory?'JS 힙 제공':'JS 힙 미지원 · DOM만 측정'}`;}catch(error){document.querySelector('#status').textContent='측정 불가: '+error.message;}}
+document.querySelector('#start').onclick=()=>{if(timer)return;samples.length=0;started=performance.now();sample();timer=setInterval(sample,5000);};
+document.querySelector('#stop').onclick=()=>{clearInterval(timer);timer=null;sample();document.querySelector('#status').textContent+=' · 종료';};
+document.querySelector('#save').onclick=()=>{const blob=new Blob([JSON.stringify({scope:'JS heap, no forced GC; excludes browser native/GPU memory. Samples capped at 720.',samples},null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='browser-memory-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+</script></html>

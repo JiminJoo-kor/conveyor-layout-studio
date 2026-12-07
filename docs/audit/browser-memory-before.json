@@ -1,0 +1,75 @@
+{
+  "scope": "JS heap, no forced GC; excludes browser native/GPU memory. Samples capped at 720.",
+  "samples": [
+    {
+      "wallSeconds": 0.00009999999403953553,
+      "jsHeapBytes": 13764460,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 34550,
+      "canvases": 3
+    },
+    {
+      "wallSeconds": 5.005200000017881,
+      "jsHeapBytes": 21812304,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 36219,
+      "canvases": 3
+    },
+    {
+      "wallSeconds": 10.00759999999404,
+      "jsHeapBytes": 24939076,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 36243,
+      "canvases": 3
+    },
+    {
+      "wallSeconds": 15.00940000000596,
+      "jsHeapBytes": 27096183,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 36259,
+      "canvases": 3
+    },
+    {
+      "wallSeconds": 20.002200000017883,
+      "jsHeapBytes": 32035586,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 36267,
+      "canvases": 3
+    },
+    {
+      "wallSeconds": 25.00240000000596,
+      "jsHeapBytes": 26906146,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 36267,
+      "canvases": 3
+    },
+    {
+      "wallSeconds": 30.00880000001192,
+      "jsHeapBytes": 22489426,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 36267,
+      "canvases": 3
+    },
+    {
+      "wallSeconds": 35.00870000001788,
+      "jsHeapBytes": 30415674,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 36267,
+      "canvases": 3
+    },
+    {
+      "wallSeconds": 40.0045,
+      "jsHeapBytes": 18650073,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 36275,
+      "canvases": 3
+    },
+    {
+      "wallSeconds": 43.96140000000596,
+      "jsHeapBytes": 34927414,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 36283,
+      "canvases": 3
+    }
+  ]
+}

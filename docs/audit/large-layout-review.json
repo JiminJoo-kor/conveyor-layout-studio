@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-07",
+  "baseRelease": "cb91263",
+  "change": "Create detailed parameter controls only for the selected equipment and equipment with an open motion/diverter window. Keep all equipment summaries and search entries, parameter normalization and common-apply behavior.",
+  "engine": {
+    "equipment": 112,
+    "independentLines": 8,
+    "simulatedSeconds": 900,
+    "injected": 3596,
+    "completed": 3507,
+    "remaining": 89,
+    "peakWip": 99,
+    "events": 363192,
+    "postWarmupHeapGrowthMiB": 0.02301788330078125,
+    "fault": "Line 1 communication fault injected at 120s and restored at 150s; conservation and bounded signal records checked throughout.",
+    "details": "large-layout-runtime-results.json"
+  },
+  "browser": {
+    "basis": "Same committed release served locally, plus this inspector optimization. Synthetic fixture; no customer drawing used. Browser-provided JS heap, no forced GC.",
+    "initialDomBefore": 34550,
+    "initialDomAfter": 5086,
+    "reductionPercent": 85.28,
+    "beforeSeconds": 43.96,
+    "afterSeconds": 127.30,
+    "beforeFinalJsHeapBytes": 34927414,
+    "afterFinalJsHeapBytes": 13083823,
+    "interpretation": "Heap endpoints are not comparable leak-rate measurements: collection timing, pause periods and sample durations differ. DOM reduction is the directly comparable result. Two-minute observation is not long-duration leak clearance.",
+    "interaction": "Standalone browser: selected CV1, entered 2600mm using keyboard and Enter, selected CV2 and returned; CV1 retained 2.60m. No standalone application console errors.",
+    "harnessNote": "Iframe harness console reported MutationObserver.observe invalid Node during loading/reloading. No MutationObserver usage exists in application source; origin not confirmed, so the harness is not reported as error-free.",
+    "samples": ["browser-memory-before.json", "browser-memory-after.json"]
+  },
+  "regression": {"testsPassed":736,"testsFailed":0},
+  "plcAndSafetyScope": {
+    "implementedSimulation": ["sampled sensor delay/debounce", "request/approval/revocation/completion/acknowledgement", "timeout warning", "communication outage/recovery", "physical occupancy remains authoritative"],
+    "notFieldVerified": ["actual I/O address mapping and PLC scan traces", "safety relay/PLC circuit and reset behavior", "emergency stop category and safe restart", "real sensor positions and stuck-signal behavior", "shared mobile traffic and stacker rail collision geometry"],
+    "neededForFieldComparison": ["equipment connection and I/O list", "PLC sequence/signal traces with timestamps", "interlock and reset specification", "measured cycle times and physical motion parameters"]
+  }
+}

@@ -1,0 +1,2583 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-large-audit",
+  "name": "범용 부하 검증 · 112설비 · 8라인",
+  "displayMode": "cad",
+  "cadViewMode": "schematic",
+  "canvas": {
+    "width": 2100,
+    "height": 1100,
+    "grid": 20
+  },
+  "cargoSpec": {
+    "length": 0.4,
+    "width": 0.3,
+    "weight": 2,
+    "unit": "m"
+  },
+  "simulationParams": {
+    "simDuration": 900,
+    "playback": 10
+  },
+  "equipment": [
+    {
+      "id": "L1-0",
+      "name": "라인 1 · 입고",
+      "type": "source",
+      "x": 70,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "injectionInterval": 2,
+        "processTime": 0.1
+      }
+    },
+    {
+      "id": "L1-1",
+      "name": "라인 1 · CV 1",
+      "type": "conveyor",
+      "x": 215,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-2",
+      "name": "라인 1 · CV 2",
+      "type": "conveyor",
+      "x": 360,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-3",
+      "name": "라인 1 · CV 3",
+      "type": "conveyor",
+      "x": 505,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-4",
+      "name": "라인 1 · CV 4",
+      "type": "conveyor",
+      "x": 650,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-5",
+      "name": "라인 1 · CV 5",
+      "type": "conveyor",
+      "x": 795,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-6",
+      "name": "라인 1 · CV 6",
+      "type": "conveyor",
+      "x": 940,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1,
+        "plcScanTime": 0.04,
+        "signalDelay": 0.08,
+        "handoverAckTime": 0.1,
+        "handoverTimeout": 5
+      }
+    },
+    {
+      "id": "L1-7",
+      "name": "라인 1 · CV 7",
+      "type": "conveyor",
+      "x": 1085,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-8",
+      "name": "라인 1 · CV 8",
+      "type": "conveyor",
+      "x": 1230,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-9",
+      "name": "라인 1 · CV 9",
+      "type": "conveyor",
+      "x": 1375,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-10",
+      "name": "라인 1 · CV 10",
+      "type": "conveyor",
+      "x": 1520,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-11",
+      "name": "라인 1 · CV 11",
+      "type": "conveyor",
+      "x": 1665,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-12",
+      "name": "라인 1 · CV 12",
+      "type": "conveyor",
+      "x": 1810,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L1-13",
+      "name": "라인 1 · 출고",
+      "type": "sink",
+      "x": 1955,
+      "y": 70,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "dischargeTime": 0.1
+      }
+    },
+    {
+      "id": "L2-0",
+      "name": "라인 2 · 입고",
+      "type": "source",
+      "x": 70,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "injectionInterval": 2,
+        "processTime": 0.1
+      }
+    },
+    {
+      "id": "L2-1",
+      "name": "라인 2 · CV 1",
+      "type": "conveyor",
+      "x": 215,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-2",
+      "name": "라인 2 · CV 2",
+      "type": "conveyor",
+      "x": 360,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-3",
+      "name": "라인 2 · CV 3",
+      "type": "conveyor",
+      "x": 505,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-4",
+      "name": "라인 2 · CV 4",
+      "type": "conveyor",
+      "x": 650,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-5",
+      "name": "라인 2 · CV 5",
+      "type": "conveyor",
+      "x": 795,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-6",
+      "name": "라인 2 · CV 6",
+      "type": "conveyor",
+      "x": 940,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1,
+        "plcScanTime": 0.04,
+        "signalDelay": 0.08,
+        "handoverAckTime": 0.1,
+        "handoverTimeout": 5
+      }
+    },
+    {
+      "id": "L2-7",
+      "name": "라인 2 · CV 7",
+      "type": "conveyor",
+      "x": 1085,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-8",
+      "name": "라인 2 · CV 8",
+      "type": "conveyor",
+      "x": 1230,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-9",
+      "name": "라인 2 · CV 9",
+      "type": "conveyor",
+      "x": 1375,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-10",
+      "name": "라인 2 · CV 10",
+      "type": "conveyor",
+      "x": 1520,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-11",
+      "name": "라인 2 · CV 11",
+      "type": "conveyor",
+      "x": 1665,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-12",
+      "name": "라인 2 · CV 12",
+      "type": "conveyor",
+      "x": 1810,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L2-13",
+      "name": "라인 2 · 출고",
+      "type": "sink",
+      "x": 1955,
+      "y": 200,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "dischargeTime": 0.1
+      }
+    },
+    {
+      "id": "L3-0",
+      "name": "라인 3 · 입고",
+      "type": "source",
+      "x": 70,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "injectionInterval": 2,
+        "processTime": 0.1
+      }
+    },
+    {
+      "id": "L3-1",
+      "name": "라인 3 · CV 1",
+      "type": "conveyor",
+      "x": 215,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-2",
+      "name": "라인 3 · CV 2",
+      "type": "conveyor",
+      "x": 360,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-3",
+      "name": "라인 3 · CV 3",
+      "type": "conveyor",
+      "x": 505,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-4",
+      "name": "라인 3 · CV 4",
+      "type": "conveyor",
+      "x": 650,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-5",
+      "name": "라인 3 · CV 5",
+      "type": "conveyor",
+      "x": 795,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-6",
+      "name": "라인 3 · CV 6",
+      "type": "conveyor",
+      "x": 940,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1,
+        "plcScanTime": 0.04,
+        "signalDelay": 0.08,
+        "handoverAckTime": 0.1,
+        "handoverTimeout": 5
+      }
+    },
+    {
+      "id": "L3-7",
+      "name": "라인 3 · CV 7",
+      "type": "conveyor",
+      "x": 1085,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-8",
+      "name": "라인 3 · CV 8",
+      "type": "conveyor",
+      "x": 1230,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-9",
+      "name": "라인 3 · CV 9",
+      "type": "conveyor",
+      "x": 1375,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-10",
+      "name": "라인 3 · CV 10",
+      "type": "conveyor",
+      "x": 1520,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-11",
+      "name": "라인 3 · CV 11",
+      "type": "conveyor",
+      "x": 1665,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-12",
+      "name": "라인 3 · CV 12",
+      "type": "conveyor",
+      "x": 1810,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L3-13",
+      "name": "라인 3 · 출고",
+      "type": "sink",
+      "x": 1955,
+      "y": 330,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "dischargeTime": 0.1
+      }
+    },
+    {
+      "id": "L4-0",
+      "name": "라인 4 · 입고",
+      "type": "source",
+      "x": 70,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "injectionInterval": 2,
+        "processTime": 0.1
+      }
+    },
+    {
+      "id": "L4-1",
+      "name": "라인 4 · CV 1",
+      "type": "conveyor",
+      "x": 215,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-2",
+      "name": "라인 4 · CV 2",
+      "type": "conveyor",
+      "x": 360,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-3",
+      "name": "라인 4 · CV 3",
+      "type": "conveyor",
+      "x": 505,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-4",
+      "name": "라인 4 · CV 4",
+      "type": "conveyor",
+      "x": 650,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-5",
+      "name": "라인 4 · CV 5",
+      "type": "conveyor",
+      "x": 795,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-6",
+      "name": "라인 4 · CV 6",
+      "type": "conveyor",
+      "x": 940,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1,
+        "plcScanTime": 0.04,
+        "signalDelay": 0.08,
+        "handoverAckTime": 0.1,
+        "handoverTimeout": 5
+      }
+    },
+    {
+      "id": "L4-7",
+      "name": "라인 4 · CV 7",
+      "type": "conveyor",
+      "x": 1085,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-8",
+      "name": "라인 4 · CV 8",
+      "type": "conveyor",
+      "x": 1230,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-9",
+      "name": "라인 4 · CV 9",
+      "type": "conveyor",
+      "x": 1375,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-10",
+      "name": "라인 4 · CV 10",
+      "type": "conveyor",
+      "x": 1520,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-11",
+      "name": "라인 4 · CV 11",
+      "type": "conveyor",
+      "x": 1665,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-12",
+      "name": "라인 4 · CV 12",
+      "type": "conveyor",
+      "x": 1810,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L4-13",
+      "name": "라인 4 · 출고",
+      "type": "sink",
+      "x": 1955,
+      "y": 460,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "dischargeTime": 0.1
+      }
+    },
+    {
+      "id": "L5-0",
+      "name": "라인 5 · 입고",
+      "type": "source",
+      "x": 70,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "injectionInterval": 2,
+        "processTime": 0.1
+      }
+    },
+    {
+      "id": "L5-1",
+      "name": "라인 5 · CV 1",
+      "type": "conveyor",
+      "x": 215,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-2",
+      "name": "라인 5 · CV 2",
+      "type": "conveyor",
+      "x": 360,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-3",
+      "name": "라인 5 · CV 3",
+      "type": "conveyor",
+      "x": 505,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-4",
+      "name": "라인 5 · CV 4",
+      "type": "conveyor",
+      "x": 650,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-5",
+      "name": "라인 5 · CV 5",
+      "type": "conveyor",
+      "x": 795,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-6",
+      "name": "라인 5 · CV 6",
+      "type": "conveyor",
+      "x": 940,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1,
+        "plcScanTime": 0.04,
+        "signalDelay": 0.08,
+        "handoverAckTime": 0.1,
+        "handoverTimeout": 5
+      }
+    },
+    {
+      "id": "L5-7",
+      "name": "라인 5 · CV 7",
+      "type": "conveyor",
+      "x": 1085,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-8",
+      "name": "라인 5 · CV 8",
+      "type": "conveyor",
+      "x": 1230,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-9",
+      "name": "라인 5 · CV 9",
+      "type": "conveyor",
+      "x": 1375,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-10",
+      "name": "라인 5 · CV 10",
+      "type": "conveyor",
+      "x": 1520,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-11",
+      "name": "라인 5 · CV 11",
+      "type": "conveyor",
+      "x": 1665,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-12",
+      "name": "라인 5 · CV 12",
+      "type": "conveyor",
+      "x": 1810,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L5-13",
+      "name": "라인 5 · 출고",
+      "type": "sink",
+      "x": 1955,
+      "y": 590,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "dischargeTime": 0.1
+      }
+    },
+    {
+      "id": "L6-0",
+      "name": "라인 6 · 입고",
+      "type": "source",
+      "x": 70,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "injectionInterval": 2,
+        "processTime": 0.1
+      }
+    },
+    {
+      "id": "L6-1",
+      "name": "라인 6 · CV 1",
+      "type": "conveyor",
+      "x": 215,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-2",
+      "name": "라인 6 · CV 2",
+      "type": "conveyor",
+      "x": 360,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-3",
+      "name": "라인 6 · CV 3",
+      "type": "conveyor",
+      "x": 505,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-4",
+      "name": "라인 6 · CV 4",
+      "type": "conveyor",
+      "x": 650,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-5",
+      "name": "라인 6 · CV 5",
+      "type": "conveyor",
+      "x": 795,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-6",
+      "name": "라인 6 · CV 6",
+      "type": "conveyor",
+      "x": 940,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1,
+        "plcScanTime": 0.04,
+        "signalDelay": 0.08,
+        "handoverAckTime": 0.1,
+        "handoverTimeout": 5
+      }
+    },
+    {
+      "id": "L6-7",
+      "name": "라인 6 · CV 7",
+      "type": "conveyor",
+      "x": 1085,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-8",
+      "name": "라인 6 · CV 8",
+      "type": "conveyor",
+      "x": 1230,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-9",
+      "name": "라인 6 · CV 9",
+      "type": "conveyor",
+      "x": 1375,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-10",
+      "name": "라인 6 · CV 10",
+      "type": "conveyor",
+      "x": 1520,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-11",
+      "name": "라인 6 · CV 11",
+      "type": "conveyor",
+      "x": 1665,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-12",
+      "name": "라인 6 · CV 12",
+      "type": "conveyor",
+      "x": 1810,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L6-13",
+      "name": "라인 6 · 출고",
+      "type": "sink",
+      "x": 1955,
+      "y": 720,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "dischargeTime": 0.1
+      }
+    },
+    {
+      "id": "L7-0",
+      "name": "라인 7 · 입고",
+      "type": "source",
+      "x": 70,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "injectionInterval": 2,
+        "processTime": 0.1
+      }
+    },
+    {
+      "id": "L7-1",
+      "name": "라인 7 · CV 1",
+      "type": "conveyor",
+      "x": 215,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-2",
+      "name": "라인 7 · CV 2",
+      "type": "conveyor",
+      "x": 360,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-3",
+      "name": "라인 7 · CV 3",
+      "type": "conveyor",
+      "x": 505,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-4",
+      "name": "라인 7 · CV 4",
+      "type": "conveyor",
+      "x": 650,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-5",
+      "name": "라인 7 · CV 5",
+      "type": "conveyor",
+      "x": 795,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-6",
+      "name": "라인 7 · CV 6",
+      "type": "conveyor",
+      "x": 940,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1,
+        "plcScanTime": 0.04,
+        "signalDelay": 0.08,
+        "handoverAckTime": 0.1,
+        "handoverTimeout": 5
+      }
+    },
+    {
+      "id": "L7-7",
+      "name": "라인 7 · CV 7",
+      "type": "conveyor",
+      "x": 1085,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-8",
+      "name": "라인 7 · CV 8",
+      "type": "conveyor",
+      "x": 1230,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-9",
+      "name": "라인 7 · CV 9",
+      "type": "conveyor",
+      "x": 1375,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-10",
+      "name": "라인 7 · CV 10",
+      "type": "conveyor",
+      "x": 1520,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-11",
+      "name": "라인 7 · CV 11",
+      "type": "conveyor",
+      "x": 1665,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-12",
+      "name": "라인 7 · CV 12",
+      "type": "conveyor",
+      "x": 1810,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L7-13",
+      "name": "라인 7 · 출고",
+      "type": "sink",
+      "x": 1955,
+      "y": 850,
+      "width": 105,
+      "height": 40,
+      "rotation": 0,
+      "parameters": {
+        "dischargeTime": 0.1
+      }
+    },
+    {
+      "id": "L8-0",
+      "name": "라인 8 · 입고",
+      "type": "source",
+      "x": 70,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "injectionInterval": 2,
+        "processTime": 0.1
+      }
+    },
+    {
+      "id": "L8-1",
+      "name": "라인 8 · CV 1",
+      "type": "conveyor",
+      "x": 215,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-2",
+      "name": "라인 8 · CV 2",
+      "type": "conveyor",
+      "x": 360,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-3",
+      "name": "라인 8 · CV 3",
+      "type": "conveyor",
+      "x": 505,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-4",
+      "name": "라인 8 · CV 4",
+      "type": "conveyor",
+      "x": 650,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-5",
+      "name": "라인 8 · CV 5",
+      "type": "conveyor",
+      "x": 795,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-6",
+      "name": "라인 8 · CV 6",
+      "type": "conveyor",
+      "x": 940,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1,
+        "plcScanTime": 0.04,
+        "signalDelay": 0.08,
+        "handoverAckTime": 0.1,
+        "handoverTimeout": 5
+      }
+    },
+    {
+      "id": "L8-7",
+      "name": "라인 8 · CV 7",
+      "type": "conveyor",
+      "x": 1085,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-8",
+      "name": "라인 8 · CV 8",
+      "type": "conveyor",
+      "x": 1230,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-9",
+      "name": "라인 8 · CV 9",
+      "type": "conveyor",
+      "x": 1375,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-10",
+      "name": "라인 8 · CV 10",
+      "type": "conveyor",
+      "x": 1520,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-11",
+      "name": "라인 8 · CV 11",
+      "type": "conveyor",
+      "x": 1665,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-12",
+      "name": "라인 8 · CV 12",
+      "type": "conveyor",
+      "x": 1810,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "length": 2,
+        "speed": 1.2,
+        "acceleration": 1,
+        "deceleration": 1,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "L8-13",
+      "name": "라인 8 · 출고",
+      "type": "sink",
+      "x": 1955,
+      "y": 980,
+      "width": 105,
+      "height": 40,
+      "rotation": 180,
+      "parameters": {
+        "dischargeTime": 0.1
+      }
+    }
+  ],
+  "cadSchematic": {
+    "edges": [
+      {
+        "from": "L1-0",
+        "to": "L1-1"
+      },
+      {
+        "from": "L1-1",
+        "to": "L1-2"
+      },
+      {
+        "from": "L1-2",
+        "to": "L1-3"
+      },
+      {
+        "from": "L1-3",
+        "to": "L1-4"
+      },
+      {
+        "from": "L1-4",
+        "to": "L1-5"
+      },
+      {
+        "from": "L1-5",
+        "to": "L1-6"
+      },
+      {
+        "from": "L1-6",
+        "to": "L1-7"
+      },
+      {
+        "from": "L1-7",
+        "to": "L1-8"
+      },
+      {
+        "from": "L1-8",
+        "to": "L1-9"
+      },
+      {
+        "from": "L1-9",
+        "to": "L1-10"
+      },
+      {
+        "from": "L1-10",
+        "to": "L1-11"
+      },
+      {
+        "from": "L1-11",
+        "to": "L1-12"
+      },
+      {
+        "from": "L1-12",
+        "to": "L1-13"
+      },
+      {
+        "from": "L2-0",
+        "to": "L2-1"
+      },
+      {
+        "from": "L2-1",
+        "to": "L2-2"
+      },
+      {
+        "from": "L2-2",
+        "to": "L2-3"
+      },
+      {
+        "from": "L2-3",
+        "to": "L2-4"
+      },
+      {
+        "from": "L2-4",
+        "to": "L2-5"
+      },
+      {
+        "from": "L2-5",
+        "to": "L2-6"
+      },
+      {
+        "from": "L2-6",
+        "to": "L2-7"
+      },
+      {
+        "from": "L2-7",
+        "to": "L2-8"
+      },
+      {
+        "from": "L2-8",
+        "to": "L2-9"
+      },
+      {
+        "from": "L2-9",
+        "to": "L2-10"
+      },
+      {
+        "from": "L2-10",
+        "to": "L2-11"
+      },
+      {
+        "from": "L2-11",
+        "to": "L2-12"
+      },
+      {
+        "from": "L2-12",
+        "to": "L2-13"
+      },
+      {
+        "from": "L3-0",
+        "to": "L3-1"
+      },
+      {
+        "from": "L3-1",
+        "to": "L3-2"
+      },
+      {
+        "from": "L3-2",
+        "to": "L3-3"
+      },
+      {
+        "from": "L3-3",
+        "to": "L3-4"
+      },
+      {
+        "from": "L3-4",
+        "to": "L3-5"
+      },
+      {
+        "from": "L3-5",
+        "to": "L3-6"
+      },
+      {
+        "from": "L3-6",
+        "to": "L3-7"
+      },
+      {
+        "from": "L3-7",
+        "to": "L3-8"
+      },
+      {
+        "from": "L3-8",
+        "to": "L3-9"
+      },
+      {
+        "from": "L3-9",
+        "to": "L3-10"
+      },
+      {
+        "from": "L3-10",
+        "to": "L3-11"
+      },
+      {
+        "from": "L3-11",
+        "to": "L3-12"
+      },
+      {
+        "from": "L3-12",
+        "to": "L3-13"
+      },
+      {
+        "from": "L4-0",
+        "to": "L4-1"
+      },
+      {
+        "from": "L4-1",
+        "to": "L4-2"
+      },
+      {
+        "from": "L4-2",
+        "to": "L4-3"
+      },
+      {
+        "from": "L4-3",
+        "to": "L4-4"
+      },
+      {
+        "from": "L4-4",
+        "to": "L4-5"
+      },
+      {
+        "from": "L4-5",
+        "to": "L4-6"
+      },
+      {
+        "from": "L4-6",
+        "to": "L4-7"
+      },
+      {
+        "from": "L4-7",
+        "to": "L4-8"
+      },
+      {
+        "from": "L4-8",
+        "to": "L4-9"
+      },
+      {
+        "from": "L4-9",
+        "to": "L4-10"
+      },
+      {
+        "from": "L4-10",
+        "to": "L4-11"
+      },
+      {
+        "from": "L4-11",
+        "to": "L4-12"
+      },
+      {
+        "from": "L4-12",
+        "to": "L4-13"
+      },
+      {
+        "from": "L5-0",
+        "to": "L5-1"
+      },
+      {
+        "from": "L5-1",
+        "to": "L5-2"
+      },
+      {
+        "from": "L5-2",
+        "to": "L5-3"
+      },
+      {
+        "from": "L5-3",
+        "to": "L5-4"
+      },
+      {
+        "from": "L5-4",
+        "to": "L5-5"
+      },
+      {
+        "from": "L5-5",
+        "to": "L5-6"
+      },
+      {
+        "from": "L5-6",
+        "to": "L5-7"
+      },
+      {
+        "from": "L5-7",
+        "to": "L5-8"
+      },
+      {
+        "from": "L5-8",
+        "to": "L5-9"
+      },
+      {
+        "from": "L5-9",
+        "to": "L5-10"
+      },
+      {
+        "from": "L5-10",
+        "to": "L5-11"
+      },
+      {
+        "from": "L5-11",
+        "to": "L5-12"
+      },
+      {
+        "from": "L5-12",
+        "to": "L5-13"
+      },
+      {
+        "from": "L6-0",
+        "to": "L6-1"
+      },
+      {
+        "from": "L6-1",
+        "to": "L6-2"
+      },
+      {
+        "from": "L6-2",
+        "to": "L6-3"
+      },
+      {
+        "from": "L6-3",
+        "to": "L6-4"
+      },
+      {
+        "from": "L6-4",
+        "to": "L6-5"
+      },
+      {
+        "from": "L6-5",
+        "to": "L6-6"
+      },
+      {
+        "from": "L6-6",
+        "to": "L6-7"
+      },
+      {
+        "from": "L6-7",
+        "to": "L6-8"
+      },
+      {
+        "from": "L6-8",
+        "to": "L6-9"
+      },
+      {
+        "from": "L6-9",
+        "to": "L6-10"
+      },
+      {
+        "from": "L6-10",
+        "to": "L6-11"
+      },
+      {
+        "from": "L6-11",
+        "to": "L6-12"
+      },
+      {
+        "from": "L6-12",
+        "to": "L6-13"
+      },
+      {
+        "from": "L7-0",
+        "to": "L7-1"
+      },
+      {
+        "from": "L7-1",
+        "to": "L7-2"
+      },
+      {
+        "from": "L7-2",
+        "to": "L7-3"
+      },
+      {
+        "from": "L7-3",
+        "to": "L7-4"
+      },
+      {
+        "from": "L7-4",
+        "to": "L7-5"
+      },
+      {
+        "from": "L7-5",
+        "to": "L7-6"
+      },
+      {
+        "from": "L7-6",
+        "to": "L7-7"
+      },
+      {
+        "from": "L7-7",
+        "to": "L7-8"
+      },
+      {
+        "from": "L7-8",
+        "to": "L7-9"
+      },
+      {
+        "from": "L7-9",
+        "to": "L7-10"
+      },
+      {
+        "from": "L7-10",
+        "to": "L7-11"
+      },
+      {
+        "from": "L7-11",
+        "to": "L7-12"
+      },
+      {
+        "from": "L7-12",
+        "to": "L7-13"
+      },
+      {
+        "from": "L8-0",
+        "to": "L8-1"
+      },
+      {
+        "from": "L8-1",
+        "to": "L8-2"
+      },
+      {
+        "from": "L8-2",
+        "to": "L8-3"
+      },
+      {
+        "from": "L8-3",
+        "to": "L8-4"
+      },
+      {
+        "from": "L8-4",
+        "to": "L8-5"
+      },
+      {
+        "from": "L8-5",
+        "to": "L8-6"
+      },
+      {
+        "from": "L8-6",
+        "to": "L8-7"
+      },
+      {
+        "from": "L8-7",
+        "to": "L8-8"
+      },
+      {
+        "from": "L8-8",
+        "to": "L8-9"
+      },
+      {
+        "from": "L8-9",
+        "to": "L8-10"
+      },
+      {
+        "from": "L8-10",
+        "to": "L8-11"
+      },
+      {
+        "from": "L8-11",
+        "to": "L8-12"
+      },
+      {
+        "from": "L8-12",
+        "to": "L8-13"
+      }
+    ],
+    "inboundBranches": [
+      {
+        "id": "line-1",
+        "name": "라인 1",
+        "nodeIds": [
+          "L1-0",
+          "L1-1",
+          "L1-2",
+          "L1-3",
+          "L1-4",
+          "L1-5",
+          "L1-6",
+          "L1-7",
+          "L1-8",
+          "L1-9",
+          "L1-10",
+          "L1-11",
+          "L1-12",
+          "L1-13"
+        ]
+      },
+      {
+        "id": "line-2",
+        "name": "라인 2",
+        "nodeIds": [
+          "L2-0",
+          "L2-1",
+          "L2-2",
+          "L2-3",
+          "L2-4",
+          "L2-5",
+          "L2-6",
+          "L2-7",
+          "L2-8",
+          "L2-9",
+          "L2-10",
+          "L2-11",
+          "L2-12",
+          "L2-13"
+        ]
+      },
+      {
+        "id": "line-3",
+        "name": "라인 3",
+        "nodeIds": [
+          "L3-0",
+          "L3-1",
+          "L3-2",
+          "L3-3",
+          "L3-4",
+          "L3-5",
+          "L3-6",
+          "L3-7",
+          "L3-8",
+          "L3-9",
+          "L3-10",
+          "L3-11",
+          "L3-12",
+          "L3-13"
+        ]
+      },
+      {
+        "id": "line-4",
+        "name": "라인 4",
+        "nodeIds": [
+          "L4-0",
+          "L4-1",
+          "L4-2",
+          "L4-3",
+          "L4-4",
+          "L4-5",
+          "L4-6",
+          "L4-7",
+          "L4-8",
+          "L4-9",
+          "L4-10",
+          "L4-11",
+          "L4-12",
+          "L4-13"
+        ]
+      },
+      {
+        "id": "line-5",
+        "name": "라인 5",
+        "nodeIds": [
+          "L5-0",
+          "L5-1",
+          "L5-2",
+          "L5-3",
+          "L5-4",
+          "L5-5",
+          "L5-6",
+          "L5-7",
+          "L5-8",
+          "L5-9",
+          "L5-10",
+          "L5-11",
+          "L5-12",
+          "L5-13"
+        ]
+      },
+      {
+        "id": "line-6",
+        "name": "라인 6",
+        "nodeIds": [
+          "L6-0",
+          "L6-1",
+          "L6-2",
+          "L6-3",
+          "L6-4",
+          "L6-5",
+          "L6-6",
+          "L6-7",
+          "L6-8",
+          "L6-9",
+          "L6-10",
+          "L6-11",
+          "L6-12",
+          "L6-13"
+        ]
+      },
+      {
+        "id": "line-7",
+        "name": "라인 7",
+        "nodeIds": [
+          "L7-0",
+          "L7-1",
+          "L7-2",
+          "L7-3",
+          "L7-4",
+          "L7-5",
+          "L7-6",
+          "L7-7",
+          "L7-8",
+          "L7-9",
+          "L7-10",
+          "L7-11",
+          "L7-12",
+          "L7-13"
+        ]
+      },
+      {
+        "id": "line-8",
+        "name": "라인 8",
+        "nodeIds": [
+          "L8-0",
+          "L8-1",
+          "L8-2",
+          "L8-3",
+          "L8-4",
+          "L8-5",
+          "L8-6",
+          "L8-7",
+          "L8-8",
+          "L8-9",
+          "L8-10",
+          "L8-11",
+          "L8-12",
+          "L8-13"
+        ]
+      }
+    ],
+    "lanes": []
+  }
+}

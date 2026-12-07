@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-07",
+  "equipmentCount": 112,
+  "lines": 8,
+  "simulationSeconds": 899.9999999994715,
+  "wallSeconds": 181.6517641,
+  "injected": 3596,
+  "completed": 3507,
+  "wip": 89,
+  "peakWip": 99,
+  "eventCount": 363192,
+  "postWarmupHeapGrowthMiB": 0.02301788330078125,
+  "samples": [
+    {
+      "seconds": 60.00000000000378,
+      "heapMiB": 9.212806701660156,
+      "wip": 88,
+      "completed": 152,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 119.99999999999326,
+      "heapMiB": 9.260429382324219,
+      "wip": 88,
+      "completed": 392,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 180.00000000001828,
+      "heapMiB": 9.322036743164062,
+      "wip": 99,
+      "completed": 617,
+      "domIndependent": true,
+      "signalRecords": 9
+    },
+    {
+      "seconds": 240.00000000004897,
+      "heapMiB": 9.468475341796875,
+      "wip": 98,
+      "completed": 858,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 300.0000000000171,
+      "heapMiB": 8.590873718261719,
+      "wip": 97,
+      "completed": 1099,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 359.99999999996254,
+      "heapMiB": 8.490959167480469,
+      "wip": 96,
+      "completed": 1340,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 419.99999999990797,
+      "heapMiB": 8.513671875,
+      "wip": 95,
+      "completed": 1581,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 479.9999999998534,
+      "heapMiB": 8.550010681152344,
+      "wip": 94,
+      "completed": 1822,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 539.9999999997989,
+      "heapMiB": 8.534400939941406,
+      "wip": 93,
+      "completed": 2063,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 599.9999999997443,
+      "heapMiB": 8.561126708984375,
+      "wip": 91,
+      "completed": 2305,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 659.9999999996897,
+      "heapMiB": 8.640235900878906,
+      "wip": 90,
+      "completed": 2546,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 719.9999999996352,
+      "heapMiB": 8.566795349121094,
+      "wip": 90,
+      "completed": 2786,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 779.9999999995806,
+      "heapMiB": 8.585311889648438,
+      "wip": 89,
+      "completed": 3027,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 839.999999999526,
+      "heapMiB": 8.599296569824219,
+      "wip": 89,
+      "completed": 3267,
+      "domIndependent": true,
+      "signalRecords": 8
+    },
+    {
+      "seconds": 899.9999999994715,
+      "heapMiB": 8.6138916015625,
+      "wip": 89,
+      "completed": 3507,
+      "domIndependent": true,
+      "signalRecords": 8
+    }
+  ],
+  "scope": "Engine heap after explicit GC, not browser/GPU. One line communication fault injected 120–150s; independent lines continue."
+}

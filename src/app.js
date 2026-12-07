@@ -1,3 +1,4 @@
+import {projectSnapshot,saveProjectAs} from './project-save.js';
 import {mountLayoutWindow} from './layout-window.js';
 import {openDrawingViewer} from './drawing-viewer.js';
 import {autoPlaceCad,cadExecutionBlockers} from './cad-auto-layout.js';
@@ -182,7 +183,7 @@ const inputKeys = ['injectA','injectB','injectC','conv2Speed','conv1Speed','pick
 function readParams() {
   return { useA:$('useA').checked, useB:$('useB').checked, ...Object.fromEntries(inputKeys.map(key=>[key,Number($(key).value)])) };
 }
-function writeParams(params={}){const values={...defaultParams,...params};for(const key of inputKeys)$(key).value=values[key];$('useA').checked=Boolean(values.useA);$('useB').checked=Boolean(values.useB);}
+function writeParams(params={}){const values={...defaultParams,...params};for(const key of inputKeys)$(key).value=values[key];$('useA').checked=Boolean(values.useA);$('useB').checked=Boolean(values.useB);$('playback').value=String(Math.max(1,Math.min(50,Number(values.playback)||10)));$('playback').dispatchEvent(new Event('input'));}
 function updateProjectStatus(){projectStatus.textContent=layout.id==='empty-layout'?'프로젝트를 열어주세요':'● 저장됨  |  자동 저장';}
 function setProjectEmpty(value){document.body.classList.toggle('project-empty',value);emptyProjectState.hidden=!value;$('layoutName').textContent=value?'파일을 열어주세요':layout.name;layoutBreadcrumb.textContent=value?'':`‹  ${layout.name}`;const state=$('workspaceActionState');if(state)state.textContent=workspaceActionStatus({projectEmpty:value,editing:!$('editorTools').hidden});updateProjectStatus();syncWorkspaceNavigation();}
 function renderWorkspaceNavigator(){
@@ -392,7 +393,8 @@ function download(name,text,type='application/json'){const a=document.createElem
 $('runBtn').addEventListener('click',toggleRun);
 $('flowView').addEventListener('change',()=>{renderer.setFlowFilter($('flowView').value);renderer.draw(engine.state);});
 $('resetBtn').addEventListener('click',()=>{running=false;cancelAnimationFrame(frame);resetEngine();});
-$('exportLayout').addEventListener('click',()=>download('conveyor-layout.json',JSON.stringify({...compactAsrsStations(layout),simulationParams:readParams()},null,2)));
+const saveAsButton=$('exportLayout');saveAsButton.textContent='다른 이름으로 저장';quickActions.append(saveAsButton);
+saveAsButton.addEventListener('click',async()=>{try{const snapshot=projectSnapshot(layout,readParams(),$('playback').value),name=await saveProjectAs(snapshot);if(name){rememberRecentProject(snapshot,name);$('workspaceActionState').textContent=name+' 저장 처리 완료';}}catch(error){if(error.name!=='AbortError')showRunProblem('저장 실패: '+error.message);}});
 $('exportEvents').addEventListener('click',()=>{const safeName=(layout.name||'simulation').replace(/[\\/:*?"<>|]+/g,'_');download(`${safeName}-events.txt`,simulationEventText(engine.state,layout),'text/plain;charset=utf-8');});
 $('exportDiagnostics').addEventListener('click',()=>{const safeName=(layout.name||'simulation').replace(/[\\/:*?"<>|]+/g,'_'),text=engine instanceof CadFlowEngine?engine.flowDiagnosticText():'CAD 시뮬레이션에서 사용할 수 있습니다.';download(`${safeName}-stall-diagnostic.txt`,text,'text/plain;charset=utf-8');});
 $('exportFinalReport').addEventListener('click',()=>{const safeName=(layout.name||'engineering-report').replace(/[\\/:*?"<>|]+/g,'_'),report=buildSimulationReport(layout,engine);download(`${safeName}-engineering-report.html`,buildFinalEngineeringReport(layout,report),'text/html;charset=utf-8');});

@@ -49,3 +49,9 @@ test('reliability stop freezes the lifting phase and resumes without losing held
 test('infeed cargo does not reserve an outlet before the stack operation finishes',()=>{
  const e=setup('boxStacker');for(let i=0;i<300;i++){e.step(.02);for(const grant of e.transferReservations.values())if(grant.fromId==='machine'){const token=e.state.cadTokens.find(t=>t.id===grant.tokenId);assert.equal(token?.stackOutputFor,'machine');}}
 });
+
+for(const role of ['boxStacker','boxDestacker'])test(role+' lifting freezes on fault and preserves boxes across recovery',()=>{
+ const e=setup(role,2);for(let i=0;i<3000&&!['lifting','separating'].includes(e.state.stackMachines?.machine?.phase);i++)e.step(.02);
+ const m=e.state.stackMachines.machine,phase=m.phase,elapsed=m.elapsed,count=m.held.length+m.deck.length;assert.ok(['lifting','separating'].includes(phase));e.reliabilityFor(e.nodes.get('machine')).downRemaining=2;e.step(1);assert.equal(m.phase,phase);assert.equal(m.elapsed,elapsed);assert.equal(m.held.length+m.deck.length,count);
+ e.step(80);assert.ok(e.state.completedProducts.length);assert.ok(e.state.completedProducts.every(t=>t.stackLayers.length===(role==='boxStacker'?2:1)));
+});

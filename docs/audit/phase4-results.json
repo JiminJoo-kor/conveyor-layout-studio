@@ -1,0 +1,46 @@
+{
+  "phase": 4,
+  "date": "2026-12-07",
+  "scope": "Shared stacker resources and compound inbound/outbound sequences",
+  "status": "implemented-and-locally-verified",
+  "changes": [
+    "Honor configured physical stacker count independently of product line count.",
+    "Assign lines to stackers, serialize missions on shared resources and dispatch ready lines round-robin.",
+    "Keep separate resources and separate warehouses independent for both inbound and outbound operations.",
+    "Hold shared resources through handoff completion and PLC acknowledgement; preserve last local position and mode.",
+    "Pause mode-change and line-change timers during warehouse faults.",
+    "Avoid automatic retrieval with no connected outbound route.",
+    "Show shared cranes once in 3D LIVE and report resource waits in diagnostics.",
+    "Expose actual stacker count, line assignments and line-change duration; normalize obsolete assignments when counts are reduced in the UI."
+  ],
+  "verification": {
+    "tests": { "passed": 728, "failed": 0 },
+    "syntaxFiles": 100,
+    "diffCheck": "passed",
+    "scenarios": [
+      "1, 2 and 3 physical stackers serving three lines",
+      "Mixed inbound/outbound exclusivity and fair ready-line dispatch",
+      "Blocked line independence and same-named lines in separate warehouses",
+      "PLC acknowledgement, fault pause/recovery and long line-change timers",
+      "Independent sequence-rack schedules, save/load/reset and timestep equivalence",
+      "Stacker/destacker lift-phase fault recovery and cargo conservation"
+    ],
+    "browser": {
+      "url": "http://127.0.0.1:4188/",
+      "fixture": "test/fixtures/phase4-shared-stackers.json",
+      "observed": "Actual count 2 and line-change duration 2 seconds displayed. Playback and 3D LIVE opened. At approximately 50 simulated seconds, A/B each showed inbound/outbound 142 EA/h and independent C showed 426 EA/h; 10 completed loads. Pause preserved state.",
+      "consoleErrors": 0
+    }
+  },
+  "compatibility": [
+    "An explicit stackerCount now limits actual concurrency, so previously overstated throughput may decrease.",
+    "If stackerCount is absent, the default remains one resource per product line.",
+    "Resources without assigned lines remain standby; configured count remains the utilization denominator."
+  ],
+  "limitations": [
+    "This is a capacity and dispatch model. Line-to-line transfer uses a configured fixed duration; detailed rail geometry, cross-aisle trajectories and collision avoidance are not implemented.",
+    "Assignments are static per line, with round-robin dispatch among ready assigned lines.",
+    "Automated tests and synthetic browser verification do not certify real PLC wiring, safety circuits or all customer layouts."
+  ],
+  "deployment": "Deferred until all planned audit phases are integrated."
+}

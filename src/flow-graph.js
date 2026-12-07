@@ -1,3 +1,4 @@
+import {createStackerResources,stackerResourceCount} from './stacker-resources.js';
 import {controlParameterKeys} from './control-signals.js';
 import {variantValidationErrors} from './equipment-variants.js';
 import {equipmentParameterMaster} from './parameter-master.js';
@@ -60,7 +61,12 @@ export function validateFlowGraph(layout) {
     for(const [index,counts] of Object.entries(p.stationLineCounts||{}))for(const kind of ['in','out'])if(counts?.[kind]!=null&&(!Number.isInteger(Number(counts[kind]))||Number(counts[kind])<1))errors.push(`양의 정수가 필요한 내부 컨베이어 수량: ${item.id}.${index}.${kind}`);
     for(const key of ['stationConveyorSpeed','stationSafetyGap'])if(p[key]!=null&&(!Number.isFinite(Number(p[key]))||Number(p[key])<=0))errors.push(`양수가 필요한 내부 컨베이어 파라미터: ${item.id}.${key}`);
     for (const key of ['rows', 'columns', 'levels', 'productTypes', 'stackerCount', 'capacity', 'retrievalCarryCount', 'infeedBufferCount', 'outfeedBufferCount']) if(p[key] != null && (!Number.isInteger(Number(p[key])) || Number(p[key]) < 1)) errors.push(`양의 정수가 필요한 파라미터: ${item.id}.${key}`);
-    if(isStorage(item)&&p.stackerCount!=null&&Number(p.stackerCount)!==Number(p.productTypes||3))warnings.push(`스태커 구성 불일치: ${item.id} · 저장 설정 ${p.stackerCount}대 / 현재 라인별 독립 운전 ${Number(p.productTypes||3)}대. 공유 스태커 운전은 지원되지 않으며 저장 설정은 유지됩니다.`);
+    if(isStorage(item)){
+      const count=stackerResourceCount(item),lines=Number(p.productTypes)||3;
+      if(p.stackerLineChangeTime!=null&&(!Number.isFinite(Number(p.stackerLineChangeTime))||Number(p.stackerLineChangeTime)<0))errors.push('라인 간 전환시간 오류: '+item.id);
+      for(const [line,id] of Object.entries(p.stackerResourceAssignments||{}))if(!Number.isInteger(Number(line))||Number(line)<0||Number(line)>=lines||!Number.isInteger(Number(id))||Number(id)<1||Number(id)>count)errors.push('스태커 라인 배정 오류: '+item.id+'.'+line);
+      if(count>lines)warnings.push('라인보다 많은 스태커는 미배정 예비 자원입니다: '+item.id);
+    }
     if (!['sink', 'processLine'].includes(item.type) && !(item.type === 'dock' && p.dockRole === 'outbound') && !(layout.cadSchematic?.edges || []).some(edge => edge.from === item.id)) warnings.push(`후속 연결 없음: ${item.id} (출구에서 대기)`);
   }
   return { valid: !errors.length, errors, warnings };
@@ -77,5 +83,6 @@ export function createWarehouseState(storage, layout) {
   const cellCount = rows * columns * levels;
   const zones = Object.fromEntries(names.map((name, index) => [name, { id: `${storage?.id || 'warehouse'}:zone:${index + 1}`, index, name, inventory: 0, capacity: cellCount, putaways: 0, retrievals: 0, releaseRemaining: 0, occupiedSlots: Array(cellCount).fill(false) }]));
   const stackers = Object.fromEntries(names.map((name, index) => [name, { id: `${storage?.id || 'warehouse'}:stacker:${index + 1}`, index, cargoType: name, mode: 'inbound', targetMode: null, availableAt: 0 }]));
-  return { equipmentId: storage?.id, inventory: 0, capacity: cellCount * productTypes, cellCount, levels, rows, columns, productTypes, configuredStackerCount:p.stackerCount??null,stackerConfigurationMode:'per-line',stackerCount: productTypes, stackers, zones, lineStates: { ...stackers }, putaways: 0, retrievals: 0, busyTime: 0 };
+  const resources=createStackerResources(storage,names);for(const resource of Object.values(resources))for(const name of resource.lines)stackers[name].resourceId=resource.id;
+  return { equipmentId: storage?.id, inventory: 0, capacity: cellCount * productTypes, cellCount, levels, rows, columns, productTypes, configuredStackerCount:p.stackerCount??null,stackerConfigurationMode:Object.values(resources).some(r=>r.lines.length>1)?'shared':'per-line',stackerCount:stackerResourceCount(storage),resources, stackers, zones, lineStates: { ...stackers }, putaways: 0, retrievals: 0, busyTime: 0 };
 }

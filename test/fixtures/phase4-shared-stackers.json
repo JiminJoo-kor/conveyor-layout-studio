@@ -1,0 +1,187 @@
+{
+  "displayMode": "cad",
+  "cargoSpec": {
+    "length": 0.2,
+    "width": 0.1,
+    "weight": 1,
+    "unit": "m"
+  },
+  "equipment": [
+    {
+      "id": "rack",
+      "type": "asrs",
+      "parameters": {
+        "productTypes": 3,
+        "zoneNames": [
+          "A",
+          "B",
+          "C"
+        ],
+        "stackerCount": 2,
+        "infeedBufferCount": 1,
+        "outfeedBufferCount": 1,
+        "rows": 1,
+        "columns": 4,
+        "levels": 1,
+        "columnPitch": 0.2,
+        "travelSpeed": 3,
+        "travelAcceleration": 3,
+        "travelDeceleration": 3,
+        "forkStroke": 0.1,
+        "forkSpeed": 2,
+        "putawayTime": 0.1,
+        "retrievalTime": 0.1,
+        "infeedTime": 0.1,
+        "outfeedTime": 0.1,
+        "modeChangeTime": 0,
+        "stationConveyorSpeed": 2,
+        "stackerLineChangeTime": 2,
+        "stackerResourceAssignments": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        }
+      },
+      "x": 520,
+      "y": 360,
+      "name": "공유 창고"
+    },
+    {
+      "id": "A",
+      "type": "sink",
+      "parameters": {
+        "dischargeTime": 0.02
+      },
+      "x": 1000,
+      "y": 200,
+      "name": "A 출고"
+    },
+    {
+      "id": "B",
+      "type": "sink",
+      "parameters": {
+        "dischargeTime": 0.02
+      },
+      "x": 1000,
+      "y": 380,
+      "name": "B 출고"
+    },
+    {
+      "id": "C",
+      "type": "sink",
+      "parameters": {
+        "dischargeTime": 0.02
+      },
+      "x": 1000,
+      "y": 560,
+      "name": "C 출고"
+    },
+    {
+      "id": "source-A",
+      "type": "dock",
+      "name": "A 입고",
+      "x": 80,
+      "y": 200,
+      "parameters": {
+        "dockRole": "inbound",
+        "cargoType": "A",
+        "injectionInterval": 5,
+        "processTime": 0.2
+      }
+    },
+    {
+      "id": "source-B",
+      "type": "dock",
+      "name": "B 입고",
+      "x": 80,
+      "y": 380,
+      "parameters": {
+        "dockRole": "inbound",
+        "cargoType": "B",
+        "injectionInterval": 5,
+        "processTime": 0.2
+      }
+    },
+    {
+      "id": "source-C",
+      "type": "dock",
+      "name": "C 입고",
+      "x": 80,
+      "y": 560,
+      "parameters": {
+        "dockRole": "inbound",
+        "cargoType": "C",
+        "injectionInterval": 5,
+        "processTime": 0.2
+      }
+    }
+  ],
+  "cadSchematic": {
+    "edges": [
+      {
+        "from": "rack",
+        "to": "A",
+        "fromPort": "product-1-out"
+      },
+      {
+        "from": "rack",
+        "to": "B",
+        "fromPort": "product-2-out"
+      },
+      {
+        "from": "rack",
+        "to": "C",
+        "fromPort": "product-3-out"
+      },
+      {
+        "from": "source-A",
+        "to": "rack",
+        "toPort": "product-1-in"
+      },
+      {
+        "from": "source-B",
+        "to": "rack",
+        "toPort": "product-2-in"
+      },
+      {
+        "from": "source-C",
+        "to": "rack",
+        "toPort": "product-3-in"
+      }
+    ],
+    "inboundBranches": [
+      {
+        "name": "A",
+        "cargoType": "A",
+        "nodeIds": [
+          "source-A"
+        ]
+      },
+      {
+        "name": "B",
+        "cargoType": "B",
+        "nodeIds": [
+          "source-B"
+        ]
+      },
+      {
+        "name": "C",
+        "cargoType": "C",
+        "nodeIds": [
+          "source-C"
+        ]
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "id": "phase4-shared-stackers",
+  "name": "공유 스태커 2대 · 3라인 검증",
+  "canvas": {
+    "width": 1200,
+    "height": 750
+  },
+  "simulationParams": {
+    "simDuration": 180,
+    "playback": 10
+  }
+}

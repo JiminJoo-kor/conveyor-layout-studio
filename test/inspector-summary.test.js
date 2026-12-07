@@ -18,7 +18,7 @@ test('conveyor drive rows expose calculated section requirements as results',()=
 
 test('storage inspector summarizes cells stackers and nominal cycle',()=>{
  const summary=equipmentInspectorSummary({type:'asrs',parameters:{rows:2,columns:8,levels:4,stackerCount:2}},{},'-',17.25);
- assert.deepEqual(summary.metrics,[{label:'CELL 수',value:'64'},{label:'운전 STACKER 수',value:'3'},{label:'저장 STACKER 설정',value:'2'},{label:'명목 Cycle',value:'17.25s'}]);
+ assert.deepEqual(summary.metrics,[{label:'CELL 수',value:'64'},{label:'운전 STACKER 수',value:'2'},{label:'저장 STACKER 설정',value:'2'},{label:'명목 Cycle',value:'17.25s'}]);
 });
 
 test('engineering detail separates advanced input auto result status and common apply',()=>{

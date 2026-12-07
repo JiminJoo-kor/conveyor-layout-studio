@@ -1,3 +1,4 @@
+import {stackerResourceCount} from './stacker-resources.js';
 import {controlParameterKeys} from './control-signals.js';
 import {compareEngineeringDuration} from './engineering-compatibility.js';
 import {equipmentOperatingStatus} from './equipment-status.js';
@@ -13,7 +14,7 @@ export function equipmentInspectorSummary(item,layout,motor='해당 없음',cycl
  }
  if(['asrs','stackerCrane'].includes(item?.type)){
   const p=item.parameters||{},cells=Math.max(1,Number(p.rows)||1)*Math.max(1,Number(p.columns)||1)*Math.max(1,Number(p.levels)||1);
-  return{typeLabel:equipmentLabels[item.type],metrics:[{label:'CELL 수',value:String(cells)},{label:'운전 STACKER 수',value:String(Math.max(1,Number(p.productTypes)||3))},...(p.stackerCount!=null?[{label:'저장 STACKER 설정',value:String(p.stackerCount)}]:[]),{label:'명목 Cycle',value:`${Number(cycle).toFixed(2)}s`}]};
+  return{typeLabel:equipmentLabels[item.type],metrics:[{label:'CELL 수',value:String(cells)},{label:'운전 STACKER 수',value:String(stackerResourceCount(item))},...(p.stackerCount!=null?[{label:'저장 STACKER 설정',value:String(p.stackerCount)}]:[]),{label:'명목 Cycle',value:`${Number(cycle).toFixed(2)}s`}]};
  }
  return{typeLabel:equipmentLabels[item?.type]||String(item?.type||'EQUIPMENT').replaceAll('_',' ').toUpperCase(),metrics:[{label:'Motor',value:motor},{label:'Cycle',value:`${Number(cycle).toFixed(2)}s`},{label:'현재 물류',value:'-',dynamic:'cargo'}]};
 }
@@ -57,7 +58,7 @@ export function updateEquipmentInspectorRuntime(root,items,layout,state={}){
 }
 
 export function arrangeEquipmentInspector(root,items,layout,state={}){
- const basicKeys=new Set(['length','rows','columns','levels','productTypes','capacity','truckCapacity','positions','directions','operators']),logisticsKeys=new Set(['safetyGap','loadCapacity','pitch','bufferCapacity','columnPitch','levelHeight','infeedColumn','infeedLevel','outfeedColumn','outfeedLevel']);
+ const basicKeys=new Set(['length','rows','columns','levels','productTypes','stackerCount','stackerLineChangeTime','capacity','truckCapacity','positions','directions','operators']),logisticsKeys=new Set(['safetyGap','loadCapacity','pitch','bufferCapacity','columnPitch','levelHeight','infeedColumn','infeedLevel','outfeedColumn','outfeedLevel']);
  const section=(title,key,open=false)=>{const node=document.createElement('details');node.className='inspector-section';node.dataset.inspectorSection=key;node.open=open;const heading=document.createElement('summary'),label=document.createElement('span'),count=document.createElement('small');label.textContent=title;count.dataset.inspectorCount='';heading.append(label,count);node.append(heading);return node;};
  const fillEmpty=(node,text='해당 항목 없음')=>{if(node.children.length>1)return;const empty=document.createElement('p');empty.className='inspector-empty';empty.textContent=text;node.append(empty);};
  const updateCount=node=>{const count=node.querySelector('[data-inspector-count]'),items=[...node.children].filter(child=>child.tagName!=='SUMMARY'&&!child.classList.contains('inspector-empty'));if(count)count.textContent=items.length?`${items.length}개`:'';};

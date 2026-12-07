@@ -41,8 +41,8 @@ test('unknown machine types fail execution validation with object identity',()=>
 test('invalid configured stacker counts are rejected and valid legacy counts are preserved',()=>{
  for(const count of [0,-1,1.5,'bad']){const l=layout();l.equipment[0].parameters.stackerCount=count;assert.equal(validateFlowGraph(l).valid,false);}
  const l=layout();l.equipment[0].parameters.stackerCount=1;const engine=new CadFlowEngine(l);engine.reset();
- assert.equal(l.equipment[0].parameters.stackerCount,1);assert.equal(engine.state.asrs.configuredStackerCount,1);assert.equal(engine.state.asrs.stackerCount,2);
- assert.ok(engine.graphValidation.warnings.some(x=>x.includes('공유 스태커 운전은 지원되지')));
+ assert.equal(l.equipment[0].parameters.stackerCount,1);assert.equal(engine.state.asrs.configuredStackerCount,1);assert.equal(engine.state.asrs.stackerCount,1);
+ assert.equal(engine.state.asrs.stackerConfigurationMode,'shared');
 });
 const warehouses=[{equipmentId:'w1',zones:{A:{id:'w1:zone:1',index:0}}},{equipmentId:'w2',zones:{A:{id:'w2:zone:1',index:0}}}];
 test('same-named warehouse lines retain separate inbound and outbound totals after pruning',()=>{

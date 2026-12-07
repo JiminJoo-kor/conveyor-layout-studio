@@ -12,3 +12,5 @@ test('left rail combines topology and relevant runtime warnings',()=>{
   {level:'error',detail:'연결 오류'},{level:'warning',detail:'출구 대기'},{level:'runtime',detail:'허용하중 초과 감지'}
  ]);
 });
+
+test('PLC timeout is visible with its equipment and cause',()=>{assert.deepEqual(railWarningRows({},[{type:'plc-timeout',equipmentId:'a',targetId:'b',reason:'통신 단절'}]),[{level:'runtime',detail:'PLC 승인 시간 초과: a → b · 통신 단절'}]);});

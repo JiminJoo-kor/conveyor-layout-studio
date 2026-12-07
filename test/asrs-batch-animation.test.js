@@ -103,3 +103,17 @@ test('fork motion sets pickup duration and failures freeze simultaneous shrink',
  e.state.equipmentReliability.rack={available:false};e.state.t+=.5;e.updatePutawayMissions(.5);
  assert.deepEqual(stationTransferPresentations(station,e.state).map(f=>f.scale),before);assert.equal(m.stage,'pickup');assert.equal(e.canAcceptNode(station),false);
 });
+
+test('PLC communication loss blocks AS/RS batch pickup and recovers without splitting ownership',()=>{
+ const e=new CadFlowEngine(layout(),{simDuration:200});e.sources=[];const station=e.nodes.get(stationId('rack',0,'in'));Object.assign(station.parameters,{communicationFault:1,signalDelay:.1});
+ const a=addBuffered(e,950),b=addBuffered(e,951);for(let i=0;i<100;i++)e.step(.02);
+ assert.equal(a.nodeId,station.id);assert.equal(b.nodeId,station.id);assert.equal(a.putawayMission,undefined);
+ station.parameters.communicationFault=0;for(let i=0;i<3000&&e.state.asrs.putaways<2;i++)e.step(.02);
+ assert.ok(e.state.events.some(x=>x.type==='plc-approved'&&x.equipmentId===station.id));assert.ok(e.state.asrs.putaways>=2);
+});
+test('PLC approval and completion acknowledgement preserve atomic AS/RS batch deposit',()=>{
+ const l=layout();Object.assign(l.equipment[1].parameters,{signalDelay:.2,handoverAckTime:.5});const e=new CadFlowEngine(l,{simDuration:200});e.sources=[];
+ const a=addStored(e,960,0),b=addStored(e,961,2);let deposited=false;
+ for(let i=0;i<6000;i++){e.step(.02);if(a.nodeId!== 'rack'||b.nodeId!=='rack'){assert.equal(a.nodeId,b.nodeId);deposited=true;break;}}
+ assert.ok(deposited);assert.ok(e.state.events.some(x=>x.type==='plc-approved'&&x.equipmentId==='rack'));
+});

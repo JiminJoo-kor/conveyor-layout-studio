@@ -1,7 +1,9 @@
+import {controlParameterKeys} from './control-signals.js';
 export const ParameterKind=Object.freeze({INPUT:'INPUT',AUTO:'AUTO',RESULT:'RESULT',STATUS:'STATUS'});
 
 const I=ParameterKind.INPUT,A=ParameterKind.AUTO,R=ParameterKind.RESULT,S=ParameterKind.STATUS;
 const shared={
+  ...Object.fromEntries(controlParameterKeys.map(key=>[key,I])),
   acceleration:A,deceleration:A,travelAcceleration:A,travelDeceleration:A,liftAcceleration:A,liftDeceleration:A,forkAcceleration:A,forkDeceleration:A,
   jerk:A,performance:R,cellCount:R,availability:S,mtbf:I,mttr:I,microStopInterval:I,microStopDuration:I,
   autoMotionTuning:I,motionProfile:I,loadDerateStart:I,minimumLoadedSpeed:I

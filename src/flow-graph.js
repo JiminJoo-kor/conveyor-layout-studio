@@ -1,3 +1,4 @@
+import {controlParameterKeys} from './control-signals.js';
 import {variantValidationErrors} from './equipment-variants.js';
 import {equipmentParameterMaster} from './parameter-master.js';
 import {isFlowSource} from './flow-boundaries.js';
@@ -37,6 +38,8 @@ export function validateFlowGraph(layout) {
   }
   for (const item of nodes.values()) {
     const p = item.parameters || {};
+    for(const key of controlParameterKeys)if(p[key]!=null&&(!Number.isFinite(Number(p[key]))||Number(p[key])<0||key==='communicationFault'&&![0,1].includes(Number(p[key]))))errors.push('PLC/센서 설정 오류: '+item.id+'.'+key);
+    if(controlParameterKeys.some(key=>key!=='communicationFault'&&Number(p[key])>0&&Number(p[key])<.02))warnings.push('센서·PLC 시간은 20ms 고정 계산 간격으로 양자화됩니다: '+item.id);
     if(!isFlowSource(item)&&!item.asrsStation&&!isStorage(item)&&item.type!=='processLine'&&!(layout.cadSchematic?.edges||[]).some(edge=>edge.to===item.id)&&(layout.cadSchematic?.edges||[]).some(edge=>edge.from===item.id))warnings.push(`투입원 미지정: ${item.id} · 연결 해제만으로 물류를 생성하지 않습니다. 입고 DOCK 또는 투입구를 연결하세요.`);
     if(p.departureTime!=null&&(!Number.isFinite(Number(p.departureTime))||Number(p.departureTime)<0))errors.push(`트럭 교대시간은 0 이상이어야 합니다: ${item.id}.departureTime`);
     if(p.truckCapacity!=null&&(!Number.isInteger(Number(p.truckCapacity))||Number(p.truckCapacity)<1))errors.push(`트럭 적재 수량은 양의 정수여야 합니다: ${item.id}.truckCapacity`);

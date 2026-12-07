@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "phase3-control-signals",
+  "name": "PLC 통신 단절·복구 검증",
+  "displayMode": "cad",
+  "cargoSpec": {
+    "length": 500,
+    "width": 400,
+    "weight": 1,
+    "unit": "mm"
+  },
+  "canvas": {
+    "width": 1000,
+    "height": 500
+  },
+  "simulationParams": {
+    "simDuration": 120,
+    "playback": 1,
+    "randomSeed": 42
+  },
+  "equipment": [
+    {
+      "id": "s",
+      "name": "입고 DOCK",
+      "type": "dock",
+      "x": 100,
+      "y": 200,
+      "parameters": {
+        "dockRole": "inbound",
+        "injectionInterval": 0.2,
+        "processTime": 0.1,
+        "communicationFault": 1,
+        "plcScanTime": 0.1,
+        "signalDelay": 0.4,
+        "handoverTimeout": 1,
+        "handoverAckTime": 0.2,
+        "sensorOnDelay": 0.1,
+        "sensorOffDelay": 0.1,
+        "sensorDebounce": 0.02
+      }
+    },
+    {
+      "id": "cv",
+      "name": "교대 대기 컨베이어",
+      "type": "conveyor",
+      "x": 380,
+      "y": 200,
+      "source": {
+        "origin": "dxf",
+        "parameterLengthUnit": "m"
+      },
+      "parameters": {
+        "length": 3,
+        "speed": 2,
+        "safetyGap": 0.2,
+        "continuousHandover": 1
+      }
+    },
+    {
+      "id": "d",
+      "name": "출고 DOCK",
+      "type": "dock",
+      "x": 700,
+      "y": 200,
+      "parameters": {
+        "dockRole": "outbound",
+        "truckCapacity": 2,
+        "processTime": 0.2,
+        "departureTime": 60
+      }
+    }
+  ],
+  "cadSchematic": {
+    "inboundBranches": [
+      {
+        "id": "line-1",
+        "name": "검증 라인",
+        "nodeIds": [
+          "s",
+          "cv"
+        ]
+      }
+    ],
+    "lanes": [],
+    "edges": [
+      {
+        "from": "s",
+        "to": "cv"
+      },
+      {
+        "from": "cv",
+        "to": "d"
+      }
+    ]
+  }
+}

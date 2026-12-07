@@ -347,6 +347,15 @@ const speedButtons=speedControl.querySelectorAll('button');
 function syncQuickSpeed(){const speed=Number($('playback').value);speedControl.querySelector('output').textContent=speed+'배속';speedButtons[0].disabled=speed<=Number($('playback').min);speedButtons[1].disabled=speed>=Number($('playback').max);topRunControls.querySelector('[data-top-speed]').textContent=speed+'×';}
 speedButtons.forEach((button,index)=>button.addEventListener('click',()=>{$('playback').value=String(Math.max(Number($('playback').min),Math.min(Number($('playback').max),Number($('playback').value)+(index?1:-1))));$('playback').dispatchEvent(new Event('input'));}));
 $('playback').addEventListener('input',syncQuickSpeed);syncQuickSpeed();
+// Use the actual controls in the header, rather than read-only duplicate labels.
+const oldSpeedLabel=topRunControls.querySelector('[data-top-speed]').closest('label');oldSpeedLabel.hidden=true;
+const oldTimeLabel=topRunControls.querySelector('[data-top-time-label]');oldTimeLabel.hidden=true;
+const headerSettings=document.createElement('div');headerSettings.className='header-run-settings';topRunControls.append(headerSettings);
+headerSettings.append(speedControl,durationLabel,elapsedLabel);
+speedControl.querySelector('span').textContent='시뮬레이션 속도';
+durationLabel.title='실행할 시뮬레이션 시간(초). Enter 또는 다른 곳 클릭 시 적용됩니다.';
+runSettingsBar.remove();
+
 
 function loop(now) {
   if(!running)return;

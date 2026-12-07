@@ -185,5 +185,15 @@ body:not(.project-empty) #operationsPanel .uph-trend svg{height:240px}
 .visible-run-settings small{font-size:12px;color:#a8c8dc}
 .visible-run-settings #simTime{display:inline;font:600 16px system-ui;margin:0;padding:0;border:0;color:#00efa2}
 body.project-empty .visible-run-settings{display:none}
+.topbar{height:auto;min-height:62px;flex-wrap:wrap}
+body:not(.project-empty) .top-run-controls{display:flex;flex-wrap:wrap;gap:8px}
+.top-run-controls [hidden]{display:none!important}
+.header-run-settings{display:flex;align-items:center;flex-wrap:wrap;gap:12px;color:#d8f3ff;font:13px system-ui,"Malgun Gothic",sans-serif}
+.top-run-controls .header-run-settings label{display:flex;align-items:center;gap:6px;width:auto;min-width:0;margin:0;font-size:13px;color:#d8f3ff}
+.header-run-settings .quick-speed-control{gap:5px}
+.header-run-settings .quick-speed-control>span{font-size:12px}
+.header-run-settings input{width:85px;min-height:34px;padding:5px;border:1px solid #28728e;border-radius:4px;background:#04141f;color:#00d4ff;font:600 14px system-ui;text-align:right}
+.header-run-settings>span{display:flex;align-items:center;gap:6px;font-size:12px}
+.header-run-settings #simTime{margin:0;padding:0;border:0;display:inline;font:600 16px system-ui;color:#00efa2}
 @media(min-width:1401px){body:not(.project-empty) .workspace{grid-template-columns:210px minmax(0,1fr) 300px;grid-template-areas:'kpis kpis kpis' 'nav canvas inspector' 'dock dock dock'}}
 @media(max-width:1400px){body:not(.project-empty) .workspace{grid-template-rows:auto}body:not(.project-empty) #operationsPanel .reference-analysis{display:grid;grid-template-columns:1fr}}

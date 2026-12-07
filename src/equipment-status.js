@@ -10,6 +10,7 @@ export function equipmentOperatingStatus(item,state={}){
  const id=item?.id,reliability=state?.equipmentReliability?.[id],tokens=(state?.cadTokens||[]).filter(token=>token.nodeId===id||token.edge?.to===id&&token.asrsInfeedAcceptedAt!=null),locked=Boolean(state?.locks?.[id]||state?.locks?.conveyor?.[id]);
  let key='ready';
  if(reliability?.available===false)key='fault';
+ else if(state?.outboundTrucks?.[id]?.phase==='exchanging')return{key:'waiting',label:`차량 교대 ${state.outboundTrucks[id].exchangeRemaining.toFixed(1)}초`,color:STATUS_META.waiting.color};
  else if(locked||tokens.some(token=>token.beltInterlocked||token.waitDiagnostic?.reason))key='blocked';
  else if(tokens.some(token=>token.queueState||token.transferState==='WaitingAtOutfeed'||token.edge&&token.nodeId===id))key='waiting';
  else if(tokens.length||state?.mobileReturns?.[id])key='active';

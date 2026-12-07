@@ -1,5 +1,6 @@
 import {variantValidationErrors} from './equipment-variants.js';
 import {equipmentParameterMaster} from './parameter-master.js';
+import {isFlowSource} from './flow-boundaries.js';
 // Equipment IDs and directed ports, not CAD names or drawing coordinates, own flow.
 export const isStorage = item => ['asrs', 'stackerCrane'].includes(item?.type);
 export const isTransport = item => ['conveyor', 'sorter'].includes(item?.type);
@@ -36,6 +37,9 @@ export function validateFlowGraph(layout) {
   }
   for (const item of nodes.values()) {
     const p = item.parameters || {};
+    if(!isFlowSource(item)&&!item.asrsStation&&!isStorage(item)&&item.type!=='processLine'&&!(layout.cadSchematic?.edges||[]).some(edge=>edge.to===item.id)&&(layout.cadSchematic?.edges||[]).some(edge=>edge.from===item.id))warnings.push(`투입원 미지정: ${item.id} · 연결 해제만으로 물류를 생성하지 않습니다. 입고 DOCK 또는 투입구를 연결하세요.`);
+    if(p.departureTime!=null&&(!Number.isFinite(Number(p.departureTime))||Number(p.departureTime)<0))errors.push(`트럭 교대시간은 0 이상이어야 합니다: ${item.id}.departureTime`);
+    if(p.truckCapacity!=null&&(!Number.isInteger(Number(p.truckCapacity))||Number(p.truckCapacity)<1))errors.push(`트럭 적재 수량은 양의 정수여야 합니다: ${item.id}.truckCapacity`);
     if(item.type==='conveyor'&&Number(p.diverterEnabled)===1){
       if(p.diverterMotionMode!=null&&!['stop','moving'].includes(p.diverterMotionMode))errors.push(`디버터 동작 방식 오류: ${item.id}`);
       const directions=p.diverterDirections||[],vertical=['up','down'],horizontal=['left','right'];

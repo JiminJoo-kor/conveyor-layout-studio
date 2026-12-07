@@ -136,3 +136,12 @@ body.project-empty .empty-project-state[hidden]{display:none}
   .split-live-panel,.split-rack-monitor{min-width:0;max-width:100%;overflow:auto}
   .simulation-report{max-width:100%;overflow:auto}
 }
+/* The backing canvas follows the available viewport; no cropped minimum width. */
+body:not(.project-empty) .canvas-card{display:flex;flex-direction:column;min-width:0}
+body:not(.project-empty) .live-view-layout{flex:1;min-height:240px}
+body:not(.project-empty) .canvas-scroll{position:relative;min-width:0;min-height:240px;overflow:hidden;flex:1}
+body:not(.project-empty) .canvas-scroll #layoutCanvas{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none}
+#runProblem{padding:10px;border:1px solid #ffbb55;background:#382818;color:#ffe2ac;font-size:13px}
+#quickPlay{background:#00c990;color:#00271d;font-size:13px;min-width:130px}
+body[data-work-mode="simulation"] .concept-toolbar{display:none}
+@media(max-width:1400px){body:not(.project-empty) .live-view-layout{height:65vh;flex:none}body:not(.project-empty) .canvas-scroll{height:100%}}

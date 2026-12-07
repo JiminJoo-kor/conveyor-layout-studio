@@ -31,11 +31,10 @@ export function autoPlaceCad(layout,candidates){
 export function cadExecutionBlockers(layout){
  if(!layout.cadSource)return [];
  const items=layout.equipment.filter(e=>e.source?.origin==='dxf'),messages=[];
- if(layout.cadPendingCandidates?.length)messages.push(`설비 후보 ${layout.cadPendingCandidates.length}개 승인 또는 제외 필요`);
+
  if(!items.length)messages.push('확정된 CAD 설비가 없습니다.');
- const direction=items.filter(e=>e.type==='conveyor'&&!e.source.flowConfirmed);
+ const direction=items.filter(e=>e.type==='conveyor'&&e.source.autoPlaced&&!e.source.flowConfirmed);
  if(direction.length)messages.push(`진행 방향 ${direction.length}개 확인 필요`);
- const issues=validateCadConnections(items,layout.cadSchematic?.edges||[]);
- if(issues.length)messages.push(`연결점 ${issues.length}건 검수 필요`);
+
  return messages;
 }

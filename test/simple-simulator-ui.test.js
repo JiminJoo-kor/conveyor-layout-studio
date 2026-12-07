@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fitLayoutView,LayoutEditor} from '../src/editor.js';
+import {cadExecutionBlockers} from '../src/cad-auto-layout.js';
+test('wide equipment layout fits without a minimum zoom cropping its ends',()=>{const l={equipment:[{id:'a',type:'conveyor',x:-20000,y:-9000},{id:'b',type:'asrs',x:30000,y:15000,asrsVisualBounds:{width:1200,height:900}}]};const v=fitLayoutView(l,800,400);assert.ok(v.zoom<.2);for(const i of l.equipment){assert.ok(i.x*v.zoom+v.x>=0&&i.x*v.zoom+v.x<=800);assert.ok(i.y*v.zoom+v.y>=0&&i.y*v.zoom+v.y<=400);}});
+test('unplaced CAD annotations do not block an existing manually configured layout',()=>{const l={cadSource:{},cadPendingCandidates:[{type:'unknown'}],equipment:[{id:'c',type:'conveyor',source:{origin:'dxf'},parameters:{flowDirection:'right'}}],cadSchematic:{edges:[]}};assert.deepEqual(cadExecutionBlockers(l),[]);l.equipment[0].source.autoPlaced=true;assert.equal(cadExecutionBlockers(l).length,1);});
+test('placement enables editor and follows pointer without adding equipment',()=>{const e=Object.create(LayoutEditor.prototype),calls=[];Object.assign(e,{canvas:{classList:{add(){},toggle(){}}},renderer:{setPlacementPreview:(...args)=>calls.push(args),setConnectionMode(){},setConnectionPreview(){}},onChange(){},worldPoint:()=>({x:123,y:45})});e.beginPlacement('amr');assert.equal(e.enabled,true);e.pointerMove({});assert.deepEqual(calls.at(-1),['amr',{x:123,y:45}]);assert.equal(e.connecting,false);});

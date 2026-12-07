@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "phase": 6,
+  "scope": "Integrated synthetic regression and engine memory verification",
+  "fix": "Clamp sub-picosecond fixed-step accumulator residue to zero. A 1-second playback chunk previously accumulated negative rounding residue and lost one 20ms tick during long runs.",
+  "verification": {
+    "testsPassed": 736,
+    "testsFailed": 0,
+    "syntaxFiles": 102,
+    "longRun": "Two simulated hours; completed + live cargo equals injected cargo; bounded history and owner uniqueness asserted throughout.",
+    "compoundRuns": "15-minute shared-stacker, two-warehouse and empty-box stacking/destacking scenarios. Box conservation uses layers rather than transport bundle counts.",
+    "playback": "30-minute regression compares 20ms and 1-second input chunks exactly; 2-hour integration reaches the configured finish time.",
+    "memoryEvidence": "phase6-runtime-results.json contains explicit-GC heap samples and post-warmup growth. Engine process heap only; browser rendering and GPU memory are not measured.",
+    "deploymentPolicy": "Release committed audit changes only. Existing unrelated uncommitted DWG converter changes remain local."
+  },
+  "remainingUnverified": [
+    "Real PLC I/O and safety circuitry, field cycle-time measurements and site acceptance.",
+    "Detailed sensor positions/fault models and shared mobile traffic or rail collision geometry.",
+    "Browser/GPU long-duration memory under large real customer layouts.",
+    "Per-stacker lost-time attribution inside concurrently active warehouse equipment.",
+    "Automatic CAD analysis correctness for all DWG versions and external references; unrelated pending converter changes are not part of this release."
+  ],
+  "acceptance": "Verified implemented scope only. This is not a claim that all physical plant conditions or every layout are modeled."
+}

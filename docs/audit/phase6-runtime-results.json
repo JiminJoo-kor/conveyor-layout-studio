@@ -1,0 +1,415 @@
+{
+  "date": "2026-12-07",
+  "runtime": "v24.20.0",
+  "scope": "Synthetic engine-only fixed-step scenarios; heap measured after explicit GC, not browser/GPU memory.",
+  "postWarmupHeapGrowthMiB": 0.05078887939453125,
+  "results": [
+    {
+      "name": "continuous conveyor 2 hours",
+      "seconds": 7200,
+      "wallSeconds": 11.041971499999999,
+      "injected": 5877,
+      "injectedBoxes": 5877,
+      "completed": 5874,
+      "wip": 3,
+      "peakWip": 4,
+      "eventCount": 117508,
+      "samples": [
+        {
+          "seconds": 1.0000000000000004,
+          "heapMiB": 6.418235778808594,
+          "events": 10,
+          "completedRetained": 0,
+          "transfers": 0
+        },
+        {
+          "seconds": 301.0000000000162,
+          "heapMiB": 8.239295959472656,
+          "events": 4868,
+          "completedRetained": 242,
+          "transfers": 0
+        },
+        {
+          "seconds": 600.9999999997434,
+          "heapMiB": 8.426498413085938,
+          "events": 4972,
+          "completedRetained": 484,
+          "transfers": 0
+        },
+        {
+          "seconds": 900.9999999994706,
+          "heapMiB": 8.539421081542969,
+          "events": 4948,
+          "completedRetained": 726,
+          "transfers": 0
+        },
+        {
+          "seconds": 1200.9999999991978,
+          "heapMiB": 8.524398803710938,
+          "events": 4924,
+          "completedRetained": 968,
+          "transfers": 0
+        },
+        {
+          "seconds": 1500.999999998925,
+          "heapMiB": 8.536796569824219,
+          "events": 4900,
+          "completedRetained": 954,
+          "transfers": 0
+        },
+        {
+          "seconds": 1800.9999999986521,
+          "heapMiB": 8.536827087402344,
+          "events": 4876,
+          "completedRetained": 940,
+          "transfers": 0
+        },
+        {
+          "seconds": 2100.9999999983793,
+          "heapMiB": 8.571815490722656,
+          "events": 5000,
+          "completedRetained": 927,
+          "transfers": 0
+        },
+        {
+          "seconds": 2400.9999999981064,
+          "heapMiB": 8.539581298828125,
+          "events": 4917,
+          "completedRetained": 916,
+          "transfers": 0
+        },
+        {
+          "seconds": 2700.9999999978336,
+          "heapMiB": 8.5516357421875,
+          "events": 4967,
+          "completedRetained": 906,
+          "transfers": 0
+        },
+        {
+          "seconds": 3000.9999999975607,
+          "heapMiB": 8.542510986328125,
+          "events": 4892,
+          "completedRetained": 896,
+          "transfers": 0
+        },
+        {
+          "seconds": 3300.999999997288,
+          "heapMiB": 8.584182739257812,
+          "events": 4948,
+          "completedRetained": 886,
+          "transfers": 0
+        },
+        {
+          "seconds": 3600.999999997015,
+          "heapMiB": 8.561393737792969,
+          "events": 4876,
+          "completedRetained": 876,
+          "transfers": 0
+        },
+        {
+          "seconds": 3900.999999996742,
+          "heapMiB": 8.582389831542969,
+          "events": 4932,
+          "completedRetained": 994,
+          "transfers": 0
+        },
+        {
+          "seconds": 4200.999999998857,
+          "heapMiB": 8.575859069824219,
+          "events": 4988,
+          "completedRetained": 984,
+          "transfers": 0
+        },
+        {
+          "seconds": 4501.000000005405,
+          "heapMiB": 8.570281982421875,
+          "events": 4916,
+          "completedRetained": 974,
+          "transfers": 0
+        },
+        {
+          "seconds": 4801.0000000119535,
+          "heapMiB": 8.577239990234375,
+          "events": 4972,
+          "completedRetained": 964,
+          "transfers": 0
+        },
+        {
+          "seconds": 5101.000000018502,
+          "heapMiB": 8.569114685058594,
+          "events": 4900,
+          "completedRetained": 954,
+          "transfers": 0
+        },
+        {
+          "seconds": 5401.00000002505,
+          "heapMiB": 8.574668884277344,
+          "events": 4945,
+          "completedRetained": 943,
+          "transfers": 0
+        },
+        {
+          "seconds": 5701.000000031599,
+          "heapMiB": 8.579933166503906,
+          "events": 5000,
+          "completedRetained": 933,
+          "transfers": 0
+        },
+        {
+          "seconds": 6001.000000038147,
+          "heapMiB": 8.570960998535156,
+          "events": 4920,
+          "completedRetained": 923,
+          "transfers": 0
+        },
+        {
+          "seconds": 6301.000000044695,
+          "heapMiB": 8.59564208984375,
+          "events": 4976,
+          "completedRetained": 913,
+          "transfers": 0
+        },
+        {
+          "seconds": 6601.000000051244,
+          "heapMiB": 8.587493896484375,
+          "events": 4904,
+          "completedRetained": 903,
+          "transfers": 0
+        },
+        {
+          "seconds": 6901.000000057792,
+          "heapMiB": 8.597610473632812,
+          "events": 4960,
+          "completedRetained": 893,
+          "transfers": 0
+        },
+        {
+          "seconds": 7200,
+          "heapMiB": 8.587615966796875,
+          "events": 4996,
+          "completedRetained": 882,
+          "transfers": 0
+        }
+      ]
+    },
+    {
+      "name": "test/fixtures/phase4-shared-stackers.json",
+      "seconds": 899.9999999994715,
+      "wallSeconds": 6.86524,
+      "injected": 226,
+      "injectedBoxes": 226,
+      "completed": 221,
+      "wip": 5,
+      "peakWip": 7,
+      "eventCount": 14997,
+      "samples": [
+        {
+          "seconds": 1.0000000000000004,
+          "heapMiB": 8.400978088378906,
+          "events": 30,
+          "completedRetained": 0,
+          "transfers": 0
+        },
+        {
+          "seconds": 301.0000000000162,
+          "heapMiB": 9.750625610351562,
+          "events": 4911,
+          "completedRetained": 73,
+          "transfers": 0
+        },
+        {
+          "seconds": 600.9999999997434,
+          "heapMiB": 10.798973083496094,
+          "events": 4933,
+          "completedRetained": 147,
+          "transfers": 0
+        },
+        {
+          "seconds": 899.9999999994715,
+          "heapMiB": 10.887489318847656,
+          "events": 4885,
+          "completedRetained": 221,
+          "transfers": 0
+        }
+      ]
+    },
+    {
+      "name": "test/fixtures/generic-two-warehouses.json",
+      "seconds": 899.9999999994715,
+      "wallSeconds": 19.2134646,
+      "injected": 78,
+      "injectedBoxes": 78,
+      "completed": 0,
+      "wip": 78,
+      "peakWip": 78,
+      "eventCount": 2773,
+      "samples": [
+        {
+          "seconds": 1.0000000000000004,
+          "heapMiB": 9.038528442382812,
+          "events": 6,
+          "completedRetained": 0,
+          "transfers": 0
+        },
+        {
+          "seconds": 301.0000000000162,
+          "heapMiB": 10.420249938964844,
+          "events": 1966,
+          "completedRetained": 0,
+          "transfers": 0
+        },
+        {
+          "seconds": 600.9999999997434,
+          "heapMiB": 10.650444030761719,
+          "events": 2773,
+          "completedRetained": 0,
+          "transfers": 0
+        },
+        {
+          "seconds": 899.9999999994715,
+          "heapMiB": 10.659255981445312,
+          "events": 2773,
+          "completedRetained": 0,
+          "transfers": 0
+        }
+      ]
+    },
+    {
+      "name": "examples/empty-box-stack-line.json",
+      "seconds": 899.9999999994715,
+      "wallSeconds": 2.242134999999995,
+      "injected": 26,
+      "injectedBoxes": 78,
+      "completed": 24,
+      "completedBoxes": 72,
+      "wip": 6,
+      "peakWip": 6,
+      "eventCount": 1378,
+      "samples": [
+        {
+          "seconds": 1.0000000000000004,
+          "heapMiB": 9.17108154296875,
+          "events": 3,
+          "completedRetained": 0,
+          "transfers": 0
+        },
+        {
+          "seconds": 301.0000000000162,
+          "heapMiB": 9.85888671875,
+          "events": 460,
+          "completedRetained": 8,
+          "transfers": 0
+        },
+        {
+          "seconds": 600.9999999997434,
+          "heapMiB": 10.046463012695312,
+          "events": 916,
+          "completedRetained": 16,
+          "transfers": 0
+        },
+        {
+          "seconds": 899.9999999994715,
+          "heapMiB": 10.12078857421875,
+          "events": 1378,
+          "completedRetained": 24,
+          "transfers": 0
+        }
+      ]
+    },
+    {
+      "name": "two warehouses with matching in/out product ports",
+      "seconds": 899.9999999994715,
+      "wallSeconds": 8.103843099999999,
+      "injected": 88,
+      "injectedBoxes": 88,
+      "completed": 80,
+      "wip": 8,
+      "peakWip": 8,
+      "eventCount": 6647,
+      "samples": [
+        {
+          "seconds": 1.0000000000000004,
+          "heapMiB": 9.391860961914062,
+          "events": 6,
+          "completedRetained": 0,
+          "transfers": 0
+        },
+        {
+          "seconds": 301.0000000000162,
+          "heapMiB": 10.460624694824219,
+          "events": 2244,
+          "completedRetained": 26,
+          "transfers": 0
+        },
+        {
+          "seconds": 600.9999999997434,
+          "heapMiB": 10.860244750976562,
+          "events": 4440,
+          "completedRetained": 52,
+          "transfers": 0
+        },
+        {
+          "seconds": 899.9999999994715,
+          "heapMiB": 10.921989440917969,
+          "events": 4983,
+          "completedRetained": 80,
+          "transfers": 0
+        }
+      ]
+    },
+    {
+      "name": "playback chunks .02",
+      "seconds": 119.99999999999326,
+      "wallSeconds": 0.6458818000000028,
+      "injected": 98,
+      "injectedBoxes": 98,
+      "completed": 95,
+      "wip": 3,
+      "peakWip": 4,
+      "eventCount": 1928,
+      "samples": [
+        {
+          "seconds": 0.02,
+          "heapMiB": 10.389976501464844,
+          "events": 2,
+          "completedRetained": 0,
+          "transfers": 0
+        },
+        {
+          "seconds": 119.99999999999326,
+          "heapMiB": 11.114425659179688,
+          "events": 1928,
+          "completedRetained": 95,
+          "transfers": 0
+        }
+      ]
+    },
+    {
+      "name": "playback chunks 1",
+      "seconds": 119.99999999999326,
+      "wallSeconds": 0.20249379999999656,
+      "injected": 98,
+      "injectedBoxes": 98,
+      "completed": 95,
+      "wip": 3,
+      "peakWip": 4,
+      "eventCount": 1928,
+      "samples": [
+        {
+          "seconds": 1.0000000000000004,
+          "heapMiB": 11.053169250488281,
+          "events": 10,
+          "completedRetained": 0,
+          "transfers": 0
+        },
+        {
+          "seconds": 119.99999999999326,
+          "heapMiB": 11.29779052734375,
+          "events": 1928,
+          "completedRetained": 95,
+          "transfers": 0
+        }
+      ]
+    }
+  ]
+}

@@ -29,6 +29,11 @@ test('integration retains blocked evidence after event trimming and resets clean
 test('same simulated elapsed time gives identical aggregates across playback chunk sizes',()=>{
  const a=new CadFlowEngine(fixture(),{simDuration:20}),b=new CadFlowEngine(fixture(),{simDuration:20});for(let i=0;i<500;i++)a.step(.02);for(let i=0;i<10;i++)b.step(1);assert.deepEqual(a.state.operatingTimes,b.state.operatingTimes);
 });
+test('long playback chunk accumulation does not lose a fixed tick to rounding',()=>{
+ const a=new CadFlowEngine(fixture(),{simDuration:2000}),b=new CadFlowEngine(fixture(),{simDuration:2000});
+ for(let i=0;i<90000;i++)a.step(.02);for(let i=0;i<1800;i++)b.step(1);
+ assert.equal(a.state.t,b.state.t);assert.equal(a.accumulator,0);assert.equal(b.accumulator,0);assert.deepEqual(a.state.operatingTimes,b.state.operatingTimes);
+});
 test('unchanged wait reason refreshes countdown without duplicating events',()=>{
  const e=new CadFlowEngine(fixture());e.state.cadTokens=[{id:1,nodeId:'cv'}];let remaining=3;e.waitDiagnosticFor=()=>({reason:'대기',remainingSeconds:remaining});e.updateWaitDiagnostics();remaining=2;e.state.t=1;e.updateWaitDiagnostics();assert.equal(e.state.cadTokens[0].waitDiagnostic.remainingSeconds,2);assert.equal(e.state.cadTokens[0].waitDiagnostic.since,0);assert.equal(e.state.events.filter(x=>x.type==='cargo-wait-started').length,1);
 });

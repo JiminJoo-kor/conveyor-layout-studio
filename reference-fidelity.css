@@ -162,3 +162,22 @@ body:not(.project-empty) .canvas-scroll #layoutCanvas{position:absolute;inset:0;
 #operationsPanel .reference-analysis article{overflow:auto}
 body[data-work-mode="simulation"] .concept-toolbar{display:none}
 @media(max-width:1400px){body:not(.project-empty) .live-view-layout{height:65vh;flex:none}body:not(.project-empty) .canvas-scroll{height:100%}}
+/* The drawing owns the first screen; analysis continues in document flow. */
+body:not(.project-empty){height:auto;min-height:100vh;overflow:auto}
+body:not(.project-empty) .workspace{height:auto;max-height:none;overflow:visible;grid-template-rows:69px auto auto}
+body:not(.project-empty) .canvas-card{height:auto;max-height:none;overflow:visible;contain:none}
+body:not(.project-empty) .live-view-layout{height:calc(100vh - 260px);min-height:480px;max-height:none;flex:none;contain:none}
+body:not(.project-empty) .canvas-scroll{height:100%;max-height:none;min-height:480px!important}
+body:not(.project-empty) .editor-tools:not([hidden]){position:relative;inset:auto;z-index:auto;flex:none}
+body:not(.project-empty) .studio-nav,body:not(.project-empty) .controls{align-self:start;max-height:calc(100vh - 80px);overflow:auto}
+body:not(.project-empty) #operationsPanel{height:auto;max-height:none;overflow:visible;grid-template-rows:auto auto;min-height:360px}
+body:not(.project-empty) #operationsPanel .dock-head{height:auto!important;min-height:44px;flex-wrap:wrap;gap:8px}
+body:not(.project-empty) #operationsPanel .dock-results,body:not(.project-empty) #operationsPanel .simulation-report,body:not(.project-empty) #operationsPanel .table-wrap{height:auto;max-height:none;overflow:visible}
+body:not(.project-empty) #operationsPanel .reference-analysis{height:auto;min-height:300px}
+body:not(.project-empty) #operationsPanel .reference-analysis article{overflow:visible;max-height:none}
+body:not(.project-empty) #operationsPanel .uph-trend svg{height:240px}
+.quick-speed-control{display:flex;align-items:center;gap:8px;font:13px system-ui,"Malgun Gothic",sans-serif;color:#d8f3ff}
+.quick-speed-control button{min-width:34px;min-height:34px;font-size:18px;padding:3px 8px}
+.quick-speed-control output{min-width:55px;text-align:center;font-variant-numeric:tabular-nums}
+@media(min-width:1401px){body:not(.project-empty) .workspace{grid-template-columns:210px minmax(0,1fr) 300px;grid-template-areas:'kpis kpis kpis' 'nav canvas inspector' 'dock dock dock'}}
+@media(max-width:1400px){body:not(.project-empty) .workspace{grid-template-rows:auto}body:not(.project-empty) #operationsPanel .reference-analysis{display:grid;grid-template-columns:1fr}}

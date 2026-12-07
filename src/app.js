@@ -329,6 +329,14 @@ let nextWorkAt=0,lastDashboardAt=-Infinity,lastRackAt=-Infinity;
 const playbackStatus=document.createElement('small');playbackStatus.setAttribute('role','status');$('playback').after(playbackStatus);
 function updatePlaybackValue(){const value=`${$('playback').value}×`;$('playbackValue').value=value;$('playbackValue').textContent=value;}
 $('playback').addEventListener('input',updatePlaybackValue);updatePlaybackValue();
+const speedControl=document.createElement('div');speedControl.className='quick-speed-control';
+speedControl.innerHTML='<span>재생 속도</span><button type="button" aria-label="재생 속도 1배 낮추기">−</button><output aria-live="polite"></output><button type="button" aria-label="재생 속도 1배 높이기">＋</button>';
+quickActions.append(speedControl);$('playback').step='1';
+const speedButtons=speedControl.querySelectorAll('button');
+function syncQuickSpeed(){const speed=Number($('playback').value);speedControl.querySelector('output').textContent=speed+'배속';speedButtons[0].disabled=speed<=Number($('playback').min);speedButtons[1].disabled=speed>=Number($('playback').max);topRunControls.querySelector('[data-top-speed]').textContent=speed+'×';}
+speedButtons.forEach((button,index)=>button.addEventListener('click',()=>{$('playback').value=String(Math.max(Number($('playback').min),Math.min(Number($('playback').max),Number($('playback').value)+(index?1:-1))));$('playback').dispatchEvent(new Event('input'));}));
+$('playback').addEventListener('input',syncQuickSpeed);syncQuickSpeed();
+
 function loop(now) {
   if(!running)return;
   if(!last){playbackBudget.reset(now);nextWorkAt=0;lastDashboardAt=-Infinity;lastRackAt=-Infinity;}

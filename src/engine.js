@@ -303,7 +303,9 @@ prepareToken(token){let edge=token.edge??null,readyAt=token.readyAt??0,nodeId=to
         token.asrsPhase='stored';token.readyAt=Infinity;
         this.emit('asrs-stored',{equipmentId:token.nodeId,productId:token.id,zone:owned.storageFlowKey||owned.flowKey,target:owned.asrsTarget});continue;
       }
-      const options=this.outgoing.get(token.nodeId)||[];
+      // Terminal discharge owns completion even when a stale outgoing edge exists.
+      const terminal=current?.type==='sink'||current?.type==='dock'&&current.parameters?.dockRole==='outbound';
+      const options=terminal?[]:this.outgoing.get(token.nodeId)||[];
       if(options.length){
         const preselected=token.preselectedRoute?.nodeId===token.nodeId?token.preselectedRoute:null;
         const committed=token.predictiveRouteEdge&&(token.handoverCommitted||token.handoffReserved||['amr','agv'].includes(current.type)&&token.mobileRoute?.outgoing);

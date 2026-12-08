@@ -1,6 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {CadFlowEngine} from '../src/engine.js';
+
+test('normal two-second lifting and lowering do not raise global stall warnings',()=>{
+ const layout=JSON.parse(readFileSync(new URL('./fixtures/browser-long-stack.json',import.meta.url),'utf8'));
+ const e=new CadFlowEngine(layout,{simDuration:120});
+ while(e.state.t<120)e.step(.02);
+ assert.equal(e.getKpis().completedCount,3);
+ assert.equal(e.state.events.filter(x=>x.type==='simulation-stall-detected').length,0);
+});
+test('faulted or untimed stack phases do not suppress genuine blocked-flow diagnosis',()=>{
+ for(const [phase,available] of [['lifting',false],['holding',true],['ready',true],['releasing',true]]){
+  const cv={id:'cv',type:'conveyor',parameters:{length:5}},e=new CadFlowEngine({equipment:[cv],cadSchematic:{edges:[]}},{simDuration:10});
+  e.state.cadTokens=[e.prepareToken({id:1,nodeId:'cv',edge:null,queueState:'Queue',beltInterlocked:true,motion:e.createMotion(cv,5)})];
+  e.state.stackMachines={cv:{phase,elapsed:0,lowerSeconds:10,liftSeconds:10}};
+  e.state.equipmentReliability={cv:{available}};
+  for(let t=0;t<4;t++){e.state.t=t;e.updateStallDiagnostics();}
+  assert.equal(e.state.stall.active,true,phase);
+ }
+});
 
 function setup(role,target=2){
  const layout={cargoSpec:{length:1,width:.8,weight:2,unit:'m'},equipment:[

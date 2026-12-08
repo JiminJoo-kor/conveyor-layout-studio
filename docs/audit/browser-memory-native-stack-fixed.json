@@ -1,0 +1,785 @@
+{
+  "scope": "JS heap, no forced GC; excludes browser native/GPU memory. Samples capped at 720.",
+  "samples": [
+    {
+      "wallSeconds": 0.00009999999962747097,
+      "jsHeapBytes": 3537205,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 990,
+      "canvases": 3,
+      "simulationTime": "00:00",
+      "runState": "대기",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 5.010699999999255,
+      "jsHeapBytes": 3542450,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 990,
+      "canvases": 3,
+      "simulationTime": "00:00",
+      "runState": "대기",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 10.005599999999628,
+      "jsHeapBytes": 6972402,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "00:48",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 15.000799999999813,
+      "jsHeapBytes": 10288731,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "02:31",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 20.002599999999628,
+      "jsHeapBytes": 10465948,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "04:13",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 25.001599999999627,
+      "jsHeapBytes": 9977889,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "05:46",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 30.006599999999626,
+      "jsHeapBytes": 10393398,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "07:28",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 35.0075,
+      "jsHeapBytes": 10646575,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "09:12",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 40.00079999999981,
+      "jsHeapBytes": 10127076,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "10:47",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 45.00759999999963,
+      "jsHeapBytes": 7909529,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "12:29",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 50.00569999999926,
+      "jsHeapBytes": 9989778,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "14:13",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 55.0075,
+      "jsHeapBytes": 7483179,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "15:47",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 60.001299999999816,
+      "jsHeapBytes": 13042124,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "17:29",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 65.0025,
+      "jsHeapBytes": 8854933,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "19:13",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 70.00169999999926,
+      "jsHeapBytes": 10195238,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "20:48",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 75.0025,
+      "jsHeapBytes": 11503703,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "22:31",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 80.00739999999944,
+      "jsHeapBytes": 15402460,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "24:06",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 85.00309999999963,
+      "jsHeapBytes": 13705913,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "25:50",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 90.00409999999962,
+      "jsHeapBytes": 11643698,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "27:35",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 95.00089999999945,
+      "jsHeapBytes": 14756003,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "29:08",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 100.00359999999962,
+      "jsHeapBytes": 20957436,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "30:51",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 105.00759999999963,
+      "jsHeapBytes": 7859665,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "32:35",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 110.00769999999926,
+      "jsHeapBytes": 9274606,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "34:08",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 115.00329999999981,
+      "jsHeapBytes": 10922399,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "35:52",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 120.00129999999982,
+      "jsHeapBytes": 14309100,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "37:25",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 125.00079999999981,
+      "jsHeapBytes": 19082437,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "39:12",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 130.00859999999963,
+      "jsHeapBytes": 11930398,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "40:46",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 135.0015,
+      "jsHeapBytes": 13315847,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "42:30",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 140.00319999999925,
+      "jsHeapBytes": 20732288,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "44:14",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 145.00309999999962,
+      "jsHeapBytes": 11115689,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "45:49",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 150.00069999999926,
+      "jsHeapBytes": 10814662,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "47:31",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 155.0097999999998,
+      "jsHeapBytes": 22832347,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "49:15",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 160.00079999999983,
+      "jsHeapBytes": 9227968,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "50:47",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 165.00129999999982,
+      "jsHeapBytes": 19120252,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "52:31",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 170.00759999999963,
+      "jsHeapBytes": 19757972,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "54:15",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 175.00219999999925,
+      "jsHeapBytes": 23171828,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "55:51",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 180.00159999999963,
+      "jsHeapBytes": 20902587,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "57:33",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 185.00089999999943,
+      "jsHeapBytes": 18739850,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "59:05",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 190.00889999999944,
+      "jsHeapBytes": 12074413,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "60:49",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 195.00069999999926,
+      "jsHeapBytes": 7045011,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "62:35",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 200.00089999999943,
+      "jsHeapBytes": 10100126,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "64:09",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 205.004,
+      "jsHeapBytes": 14694272,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "65:52",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 210.00069999999926,
+      "jsHeapBytes": 14558649,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "67:34",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 215.0075,
+      "jsHeapBytes": 20322034,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "69:07",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 220.00079999999983,
+      "jsHeapBytes": 21402311,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "70:50",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 225.00069999999926,
+      "jsHeapBytes": 8931728,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "72:25",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 230.00069999999926,
+      "jsHeapBytes": 11082125,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "74:10",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 235.00759999999963,
+      "jsHeapBytes": 9061370,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "75:51",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 240.00159999999963,
+      "jsHeapBytes": 14710775,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "77:25",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 245.00159999999963,
+      "jsHeapBytes": 10369036,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "79:08",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 250.00169999999926,
+      "jsHeapBytes": 13690745,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "80:52",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 255.00069999999926,
+      "jsHeapBytes": 10022298,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "82:27",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 260.00159999999966,
+      "jsHeapBytes": 8649631,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "84:11",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 265.0025,
+      "jsHeapBytes": 20545276,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "85:54",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 270.0047999999998,
+      "jsHeapBytes": 11665417,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "87:29",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 275.0015,
+      "jsHeapBytes": 8443282,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "89:11",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 280.0027999999998,
+      "jsHeapBytes": 13227351,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "90:54",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 285.0022999999998,
+      "jsHeapBytes": 13728472,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "92:25",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 290.00119999999924,
+      "jsHeapBytes": 21070285,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "94:09",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 295.00179999999983,
+      "jsHeapBytes": 9103722,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "95:54",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 300.0025,
+      "jsHeapBytes": 14813799,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "97:28",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 305.0021999999993,
+      "jsHeapBytes": 9546404,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "99:11",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 310.0075,
+      "jsHeapBytes": 11328057,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "100:55",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 315.0007999999998,
+      "jsHeapBytes": 22954991,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "102:28",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 320.00089999999943,
+      "jsHeapBytes": 19590653,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "104:12",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 325.005,
+      "jsHeapBytes": 15963871,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "105:45",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 330.0022999999998,
+      "jsHeapBytes": 13676577,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "107:29",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 335.0007999999998,
+      "jsHeapBytes": 15760507,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "109:12",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 340.0007999999998,
+      "jsHeapBytes": 13829541,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "110:45",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 345.00209999999964,
+      "jsHeapBytes": 8887771,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1120,
+      "canvases": 3,
+      "simulationTime": "112:30",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 350.00069999999926,
+      "jsHeapBytes": 15188729,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "114:13",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 355.0007999999998,
+      "jsHeapBytes": 9148523,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "115:47",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 360.0075,
+      "jsHeapBytes": 10157025,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "117:31",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 365.00739999999945,
+      "jsHeapBytes": 18777247,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1119,
+      "canvases": 3,
+      "simulationTime": "119:15",
+      "runState": "실행 중",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 370.009,
+      "jsHeapBytes": 15486963,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "120:00",
+      "runState": "완료",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 375.00789999999944,
+      "jsHeapBytes": 15487639,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "120:00",
+      "runState": "완료",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 380.0075,
+      "jsHeapBytes": 15488243,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "120:00",
+      "runState": "완료",
+      "visibility": "visible"
+    },
+    {
+      "wallSeconds": 384.883,
+      "jsHeapBytes": 6871732,
+      "heapLimitBytes": 4395630592,
+      "domNodes": 1118,
+      "canvases": 3,
+      "simulationTime": "120:00",
+      "runState": "완료",
+      "visibility": "visible"
+    }
+  ]
+}

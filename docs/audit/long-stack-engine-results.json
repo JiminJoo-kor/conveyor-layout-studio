@@ -1,0 +1,250 @@
+{
+  "scope": "Engine-only, explicit GC; browser measurement is recorded separately.",
+  "simulationSeconds": 7200,
+  "wallSeconds": 26.5550363,
+  "injectedBoxes": 606,
+  "completedBoxes": 603,
+  "completed": 201,
+  "wip": 3,
+  "totalEvents": 11526,
+  "postWarmupHeapGrowthMiB": 0.5895156860351562,
+  "eventCounts": {
+    "source-injected": 202,
+    "sensor-signal-changed": 2418,
+    "handover-reserved": 1007,
+    "sensor-outfeed": 1007,
+    "sensor-infeed": 1007,
+    "equipment-start": 1007,
+    "handover-cancelled": 1007,
+    "stack-received": 805,
+    "stack-release-complete": 805,
+    "cargo-wait-started": 603,
+    "cargo-wait-ended": 603,
+    "plc-request": 201,
+    "plc-approved": 201,
+    "plc-complete": 201,
+    "plc-acknowledged": 201,
+    "equipment-complete": 201,
+    "truck-departed": 25,
+    "truck-ready": 25
+  },
+  "warningExamples": [],
+  "samples": [
+    {
+      "simulationSeconds": 300.0000000000171,
+      "heapMiB": 8.029289245605469,
+      "wip": 3,
+      "completedBoxes": 24,
+      "eventRecords": 477,
+      "completedRecords": 8,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 599.9999999997443,
+      "heapMiB": 8.2698974609375,
+      "wip": 3,
+      "completedBoxes": 48,
+      "eventRecords": 948,
+      "completedRecords": 16,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 899.9999999994715,
+      "heapMiB": 8.380271911621094,
+      "wip": 6,
+      "completedBoxes": 72,
+      "eventRecords": 1425,
+      "completedRecords": 24,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 1199.9999999991987,
+      "heapMiB": 8.48199462890625,
+      "wip": 3,
+      "completedBoxes": 99,
+      "eventRecords": 1911,
+      "completedRecords": 33,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 1499.999999998926,
+      "heapMiB": 8.5390625,
+      "wip": 3,
+      "completedBoxes": 123,
+      "eventRecords": 2381,
+      "completedRecords": 41,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 1799.999999998653,
+      "heapMiB": 8.610282897949219,
+      "wip": 3,
+      "completedBoxes": 150,
+      "eventRecords": 2874,
+      "completedRecords": 50,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 2099.99999999838,
+      "heapMiB": 8.686241149902344,
+      "wip": 3,
+      "completedBoxes": 174,
+      "eventRecords": 3352,
+      "completedRecords": 58,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 2399.9999999981073,
+      "heapMiB": 8.792251586914062,
+      "wip": 6,
+      "completedBoxes": 198,
+      "eventRecords": 3829,
+      "completedRecords": 66,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 2699.9999999978345,
+      "heapMiB": 8.850784301757812,
+      "wip": 3,
+      "completedBoxes": 225,
+      "eventRecords": 4314,
+      "completedRecords": 75,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 2999.9999999975616,
+      "heapMiB": 8.938766479492188,
+      "wip": 3,
+      "completedBoxes": 249,
+      "eventRecords": 4784,
+      "completedRecords": 83,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 3299.999999997289,
+      "heapMiB": 8.871597290039062,
+      "wip": 6,
+      "completedBoxes": 273,
+      "eventRecords": 4883,
+      "completedRecords": 91,
+      "signalRecords": 1
+    },
+    {
+      "simulationSeconds": 3599.999999997016,
+      "heapMiB": 8.994125366210938,
+      "wip": 3,
+      "completedBoxes": 300,
+      "eventRecords": 4986,
+      "completedRecords": 100,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 3899.999999996743,
+      "heapMiB": 9.078285217285156,
+      "wip": 6,
+      "completedBoxes": 324,
+      "eventRecords": 4952,
+      "completedRecords": 108,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 4199.999999998835,
+      "heapMiB": 9.087791442871094,
+      "wip": 3,
+      "completedBoxes": 351,
+      "eventRecords": 4924,
+      "completedRecords": 117,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 4500.000000005383,
+      "heapMiB": 9.10595703125,
+      "wip": 3,
+      "completedBoxes": 375,
+      "eventRecords": 4884,
+      "completedRecords": 125,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 4800.000000011932,
+      "heapMiB": 9.141044616699219,
+      "wip": 6,
+      "completedBoxes": 399,
+      "eventRecords": 4982,
+      "completedRecords": 133,
+      "signalRecords": 1
+    },
+    {
+      "simulationSeconds": 5100.00000001848,
+      "heapMiB": 9.151763916015625,
+      "wip": 3,
+      "completedBoxes": 426,
+      "eventRecords": 4951,
+      "completedRecords": 142,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 5400.000000025028,
+      "heapMiB": 9.163002014160156,
+      "wip": 6,
+      "completedBoxes": 450,
+      "eventRecords": 4924,
+      "completedRecords": 150,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 5700.000000031577,
+      "heapMiB": 9.174461364746094,
+      "wip": 3,
+      "completedBoxes": 477,
+      "eventRecords": 4896,
+      "completedRecords": 159,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 6000.000000038125,
+      "heapMiB": 9.198448181152344,
+      "wip": 3,
+      "completedBoxes": 501,
+      "eventRecords": 4983,
+      "completedRecords": 167,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 6300.0000000446735,
+      "heapMiB": 9.196464538574219,
+      "wip": 6,
+      "completedBoxes": 525,
+      "eventRecords": 4949,
+      "completedRecords": 175,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 6600.000000051222,
+      "heapMiB": 9.210182189941406,
+      "wip": 3,
+      "completedBoxes": 552,
+      "eventRecords": 4925,
+      "completedRecords": 184,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 6900.00000005777,
+      "heapMiB": 9.257804870605469,
+      "wip": 3,
+      "completedBoxes": 576,
+      "eventRecords": 4885,
+      "completedRecords": 192,
+      "signalRecords": 0
+    },
+    {
+      "simulationSeconds": 7200,
+      "heapMiB": 9.2757568359375,
+      "wip": 3,
+      "completedBoxes": 603,
+      "eventRecords": 4998,
+      "completedRecords": 201,
+      "signalRecords": 0
+    }
+  ]
+}

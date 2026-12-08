@@ -7,7 +7,7 @@ for(let lane=0;lane<8;lane++){
  const ids=[];
  for(let col=0;col<14;col++){
   const id=`L${lane+1}-${col}`,type=col===0?'source':col===13?'sink':'conveyor';ids.push(id);
-  layout.equipment.push({id,name:`라인 ${lane+1} · ${type==='conveyor'?'CV '+col:type==='source'?'입고':'출고'}`,type,x:70+col*145,y:70+lane*130,width:105,height:40,rotation:lane%2?180:0,parameters:type==='source'?{injectionInterval:2,processTime:.1}:type==='sink'?{dischargeTime:.1}:{length:2,speed:1.2,acceleration:1,deceleration:1,safetyGap:.2,continuousHandover:1,...(col===6?{plcScanTime:.04,signalDelay:.08,handoverAckTime:.1,handoverTimeout:5}:{} )}});
+  layout.equipment.push({id,name:`라인 ${lane+1} · ${type==='conveyor'?'CV '+col:type==='source'?'입고':'출고'}`,type,source:{origin:'dxf',parameterLengthUnit:'m'},x:70+col*145,y:70+lane*130,width:105,height:40,rotation:lane%2?180:0,parameters:type==='source'?{injectionInterval:2,processTime:.1}:type==='sink'?{dischargeTime:.1}:{length:2,speed:1.2,acceleration:1,deceleration:1,safetyGap:.2,continuousHandover:1,...(col===6?{plcScanTime:.04,signalDelay:.08,handoverAckTime:.1,handoverTimeout:5}:{} )}});
   if(col)layout.cadSchematic.edges.push({from:ids[col-1],to:id});
  }
  layout.cadSchematic.inboundBranches.push({id:`line-${lane+1}`,name:`라인 ${lane+1}`,nodeIds:ids});

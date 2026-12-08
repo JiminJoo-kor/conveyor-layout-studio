@@ -1,0 +1,56 @@
+{
+  "sampleCount": 69,
+  "runningSamples": 67,
+  "wallSeconds": 327.0167000000002,
+  "simulationSecondsAdvanced": 178,
+  "maximumSampleGapSeconds": 5.047199999999265,
+  "stalledIntervals": 0,
+  "resetIntervals": 0,
+  "continuityIssues": [],
+  "windows": [
+    {
+      "minute": 2,
+      "samples": 11,
+      "heapMinMiB": 8.57210922241211,
+      "heapMaxMiB": 27.055415153503418,
+      "domMin": 6553,
+      "domMax": 6561
+    },
+    {
+      "minute": 3,
+      "samples": 13,
+      "heapMinMiB": 7.757510185241699,
+      "heapMaxMiB": 31.264429092407227,
+      "domMin": 6553,
+      "domMax": 6569
+    },
+    {
+      "minute": 4,
+      "samples": 11,
+      "heapMinMiB": 11.709138870239258,
+      "heapMaxMiB": 38.840542793273926,
+      "domMin": 6553,
+      "domMax": 6561
+    },
+    {
+      "minute": 5,
+      "samples": 7,
+      "heapMinMiB": 9.830719947814941,
+      "heapMaxMiB": 32.15944862365723,
+      "domMin": 6553,
+      "domMax": 6561
+    }
+  ],
+  "heapFloorChangeMiB": 3.1370296478271484,
+  "scope": "Observed JS heap without forced GC and DOM counts; excludes browser native/GPU memory. Continuity validation is not proof of no memory leak.",
+  "lastSample": {
+    "wallSeconds": 337.0212999999998,
+    "jsHeapBytes": 33721626,
+    "heapLimitBytes": 4395630592,
+    "domNodes": 6561,
+    "canvases": 3,
+    "simulationTime": "03:05",
+    "runState": "실행 중",
+    "visibility": "visible"
+  }
+}

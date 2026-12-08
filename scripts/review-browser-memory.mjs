@@ -1,11 +1,25 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 
+const simulationSeconds=value=>{
+ const parts=String(value??'').trim().split(':').map(Number);
+ return parts.length>=2&&parts.every(Number.isFinite)?parts.reduce((n,p)=>n*60+p,0):null;
+};
+export function continuousPlaybackSegments(samples,maxGapSeconds=20){
+ const segments=[];let current=[];
+ const finish=()=>{if(current.length)segments.push(current);current=[];};
+ for(const row of samples){
+  const now=simulationSeconds(row.simulationTime);
+  if(row.runState!=='실행 중'||row.visibility!=='visible'||now===null||!Number.isFinite(row.wallSeconds)){finish();continue;}
+  const previous=current.at(-1),gap=previous?row.wallSeconds-previous.wallSeconds:0,before=previous?simulationSeconds(previous.simulationTime):null;
+  if(previous&&(gap<=0||gap>maxGapSeconds||now<before||now===before&&gap>=4))finish();
+  current.push(row);
+ }
+ finish();return segments;
+}
+
 export function reviewBrowserMemory(record,{warmupSeconds=120,minimumWallSeconds=300,maxSampleGapSeconds=20}={}){
- const samples=record.samples||[],seconds=value=>{
-  const parts=String(value??'').trim().split(':').map(Number);
-  return parts.length>=2&&parts.every(Number.isFinite)?parts.reduce((n,p)=>n*60+p,0):null;
- };
+ const samples=record.samples||[],seconds=simulationSeconds;
  const running=samples.filter(s=>s.runState==='실행 중'),issues=[];
  let maximumGap=0,stalledIntervals=0,resetIntervals=0;
  for(let i=1;i<running.length;i++){
@@ -32,11 +46,12 @@ export function reviewBrowserMemory(record,{warmupSeconds=120,minimumWallSeconds
  });
  if(!windows.length||windows.some(w=>w.heapMinMiB===null))issues.push('insufficient-heap-samples');
  const completeWindows=windows.filter(w=>w.samples>=10&&w.heapMinMiB!==null);
- return{sampleCount:samples.length,runningSamples:running.length,wallSeconds,simulationSecondsAdvanced:first&&last?seconds(last.simulationTime)-seconds(first.simulationTime):0,maximumSampleGapSeconds:maximumGap,stalledIntervals,resetIntervals,continuityIssues:[...new Set(issues)],windows,heapFloorChangeMiB:completeWindows.length>=2?completeWindows.at(-1).heapMinMiB-completeWindows[0].heapMinMiB:null,scope:'Observed JS heap without forced GC and DOM counts; excludes browser native/GPU memory. Continuity validation is not proof of no memory leak.',lastSample:samples.at(-1)};
+ const segments=continuousPlaybackSegments(samples,maxSampleGapSeconds),longest=segments.reduce((best,rows)=>rows.at(-1).wallSeconds-rows[0].wallSeconds>(best.length?best.at(-1).wallSeconds-best[0].wallSeconds:-1)?rows:best,[]);
+ return{sampleCount:samples.length,runningSamples:running.length,wallSeconds,continuousSegmentCount:segments.length,longestContinuousWallSeconds:longest.length?longest.at(-1).wallSeconds-longest[0].wallSeconds:0,longestContinuousStart:longest[0]?.wallSeconds??null,longestContinuousEnd:longest.at(-1)?.wallSeconds??null,simulationSecondsAdvanced:first&&last?seconds(last.simulationTime)-seconds(first.simulationTime):0,maximumSampleGapSeconds:maximumGap,stalledIntervals,resetIntervals,continuityIssues:[...new Set(issues)],windows,heapFloorChangeMiB:completeWindows.length>=2?completeWindows.at(-1).heapMinMiB-completeWindows[0].heapMinMiB:null,scope:'Observed JS heap without forced GC and DOM counts; excludes browser native/GPU memory. Continuity validation is not proof of no memory leak.',lastSample:samples.at(-1)};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  if(!process.argv[2])throw Error('Usage: node scripts/review-browser-memory.mjs input.json [output.json]');
- const report=reviewBrowserMemory(JSON.parse(readFileSync(process.argv[2],'utf8')));
+ const report=reviewBrowserMemory(JSON.parse(readFileSync(process.argv[2],'utf8')),{minimumWallSeconds:Number(process.argv[4])||300});
  if(process.argv[3])writeFileSync(process.argv[3],JSON.stringify(report,null,2));
  console.log(JSON.stringify(report,null,2));
 }

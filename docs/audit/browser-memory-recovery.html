@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>브라우저 측정 기록 복구</title>
+<style>body{background:#071b2a;color:#e0f4ff;font:14px/1.5 system-ui;margin:24px}button{padding:10px;margin-right:12px}textarea{width:100%;height:70vh;box-sizing:border-box;font:12px monospace}</style>
+<h1>브라우저 측정 기록 복구</h1>
+<p>이 브라우저에 자동 저장된 마지막 측정 기록입니다. 복구가 재생 재개나 2시간 검증 완료를 뜻하지 않습니다. 다운로드가 되지 않으면 아래 내용을 복사할 수 있습니다.</p>
+<button id="refresh">저장 기록 읽기</button><a id="download" download="browser-memory-recovered.json">JSON 다운로드</a><p id="status"></p>
+<textarea id="record" aria-label="복구된 측정 JSON" readonly></textarea>
+<script type="module">
+import {loadMemoryRecord} from './browser-memory-storage.js';
+const output=document.querySelector('#record'),status=document.querySelector('#status'),download=document.querySelector('#download');let downloadUrl=null;
+function refresh(){let record;try{record=loadMemoryRecord(localStorage);}catch{}output.value=record?JSON.stringify(record,null,2):'';if(downloadUrl)URL.revokeObjectURL(downloadUrl);downloadUrl=output.value?URL.createObjectURL(new Blob([output.value],{type:'application/json'})):null;if(downloadUrl)download.href=downloadUrl;else download.removeAttribute('href');status.textContent=record?`${record.samples.length}개 · 마지막 경과 ${record.samples.at(-1)?.wallSeconds??0}초`:'저장된 기록이 없습니다.';}
+document.querySelector('#refresh').onclick=refresh;
+refresh();
+</script></html>

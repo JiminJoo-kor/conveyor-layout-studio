@@ -31,3 +31,16 @@ test('two-hour acceptance uses retained coverage, not the last elapsed timestamp
  const r=reviewBrowserMemory({samples:rows},{minimumWallSeconds:7200});
  assert.equal(r.longestContinuousWallSeconds,600);assert.ok(r.continuityIssues.includes('insufficient-continuous-wall-time'));
 });
+
+test('second-rounded UI clock at 0.1x does not classify every repeated five-second sample as a stall',()=>{
+ const rows=samples().map((row,i)=>({...row,simulationTime:`00:${String(Math.floor(i/2)).padStart(2,'0')}`}));
+ const r=reviewBrowserMemory({samples:rows});assert.deepEqual(r.continuityIssues,[]);
+ assert.equal(r.longestContinuousWallSeconds,600);assert.equal(r.maximumUnchangedClockSeconds,5);
+ assert.equal(r.repeatedClockSamples,60);
+});
+
+test('sustained twenty-second frozen clock is still rejected and splits continuous coverage',()=>{
+ const rows=samples();for(let i=31;i<=35;i++)rows[i].simulationTime=rows[30].simulationTime;
+ const r=reviewBrowserMemory({samples:rows});assert.ok(r.continuityIssues.includes('nonadvancing-simulation-interval'));
+ assert.equal(r.maximumUnchangedClockSeconds,25);assert.ok(r.longestContinuousWallSeconds<600);
+});

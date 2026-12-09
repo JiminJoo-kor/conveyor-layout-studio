@@ -94,3 +94,11 @@ test('fork lift mobile rotary turn conveyor and pneumatic preserve distinct phas
  assert.deepEqual(motionRequestsFor({id:'turn-cv',type:'turntable',equipmentRole:'turnConveyor',parameters:{}}).map(x=>x.model),['transfer','rotary']);
  assert.deepEqual(motionRequestsFor({id:'air',type:'station',equipmentRole:'pneumatic',parameters:{}}).map(x=>x.model),['extend','retract']);
 });
+
+test('automatic flat dynamics respond to speed and manual dynamics are preserved below limits',()=>{
+ const slow=solveFlatDriveMotion({equipmentType:'conveyor',distance:5,targetSpeed:.5,automatic:true});
+ const fast=solveFlatDriveMotion({equipmentType:'conveyor',distance:5,targetSpeed:1,automatic:true});
+ assert.ok(fast.acceleration>slow.acceleration);assert.ok(fast.deceleration>slow.deceleration);
+ const manual=solveFlatDriveMotion({equipmentType:'conveyor',distance:5,targetSpeed:1,automatic:false,acceleration:.2,deceleration:.3});
+ assert.equal(manual.acceleration,.2);assert.equal(manual.deceleration,.3);
+});

@@ -51,8 +51,8 @@ test('reviewed motion requires an explicit per-equipment runtime approval',()=>{
 
 test('approved automatic conveyor runs at the physics-limited speed',()=>{
  const item={id:'cv-physical',type:'conveyor',engineering:{motionRuntime:'approved'},parameters:{length:5.5,speed:20,capacity:4,autoMotionTuning:1}},itemLayout={cargoSpec:{length:2000,width:1300,weight:100,unit:'mm'},equipment:[item]},config=runtimeMotionConfig(item,itemLayout);
- assert.ok(config.targetSpeed<20);assert.ok(config.targetSpeed<=2.5);assert.equal(config.acceleration,.8);assert.equal(config.deceleration,1);assert.equal(config.driveSectionCount,1);
- item.engineering.motionRuntime='review';assert.equal(runtimeMotionConfig(item,itemLayout).targetSpeed,20);
+ assert.ok(config.targetSpeed<20);assert.ok(config.targetSpeed<=2.5);assert.ok(config.acceleration>0&&config.acceleration<=.8);assert.ok(config.deceleration>0&&config.deceleration<=1);assert.equal(config.driveSectionCount,1);
+ item.engineering.motionRuntime='review';assert.equal(runtimeMotionConfig(item,itemLayout).targetSpeed,config.targetSpeed);item.parameters.autoMotionTuning=0;assert.equal(runtimeMotionConfig(item,itemLayout).targetSpeed,20);
 });
 
 test('approved long conveyor runtime uses every planned drive section',()=>{
@@ -126,4 +126,11 @@ test('review motion is not reported as runtime verified before approval',()=>{
 test('approval impact reports nominal CT change without inventing an UPH value',()=>{
  const audit={rows:[{equipmentId:'a',type:'conveyor',status:'review',legacySeconds:5,engineeringSeconds:8},{equipmentId:'b',type:'dock',status:'unsupported',legacySeconds:4,engineeringSeconds:null},{equipmentId:'c',type:'amr',status:'review',legacySeconds:10,engineeringSeconds:9}]},impact=summarizeEngineeringImpact(audit,['conveyor','amr']);
  assert.deepEqual(impact,{equipmentCount:2,contextCount:2,legacySeconds:15,engineeringSeconds:17,deltaSeconds:2,deltaPercent:13.333,uphRequiresSimulation:true});
+});
+
+test('runtime motion cache invalidates when speed or cargo settings change',()=>{
+ const item={id:'cache',type:'conveyor',engineering:{motionRuntime:'approved'},parameters:{length:5,speed:.5,autoMotionTuning:1}},l=layout(item);
+ const first=runtimeMotionConfig(item,l);assert.equal(runtimeMotionConfig(item,l),first);
+ item.parameters.speed=1;const changed=runtimeMotionConfig(item,l);assert.notEqual(changed,first);assert.ok(changed.acceleration>first.acceleration);
+ l.cargoSpec.weight=200;assert.notEqual(runtimeMotionConfig(item,l),changed);
 });

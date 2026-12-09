@@ -10,7 +10,7 @@ test('long conveyor is balanced into manufacturable sections with one drive each
 });
 
 test('mechanical traction limit adds drive sections and records cause action impact',()=>{
- const conveyor={id:'cv-auto',type:'conveyor',parameters:{length:10,speed:.5,safetyGap:0,autoMotionTuning:1}},design=designConveyorDriveSystem(conveyor,{length:1000,weight:120,unit:'mm'},{maxSectionLengthM:10,mechanical:{tractionRatedForceN:1000}});
+ const conveyor={id:'cv-auto',type:'conveyor',parameters:{length:10,speed:.5,safetyGap:0,autoMotionTuning:1}},design=designConveyorDriveSystem(conveyor,{length:1000,weight:120,unit:'mm'},{maxSectionLengthM:10,mechanical:{tractionRatedForceN:400}});
  assert.equal(design.status,'verified');assert.ok(design.finalSectionCount>design.initialSectionCount);assert.ok(design.logs.some(log=>log.cause&&log.action&&log.impact));assert.ok(design.sections.every(section=>section.mechanicalCheck.verified));
 });
 

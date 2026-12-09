@@ -7,12 +7,13 @@ const linkKey=edge=>JSON.stringify([edge.from,edge.fromPort||'',edge.to,edge.toP
 export const controlEnabled=item=>['plcScanTime','signalDelay','handoverTimeout','handoverAckTime','communicationFault'].some(key=>seconds(item?.parameters,key)>0);
 
 export class ControlSignals {
- constructor(emit=()=>{}){this.emit=emit;this.transfers=new Map();this.sensors=new Map();}
+ constructor(emit=()=>{}){this.emit=emit;this.transfers=new Map();this.sensors=new Map();this.sampleCache=new Map();}
  // Queries can repeat during fixed-point permission stabilization. No query
  // increments a timer: deadlines and scan boundaries use absolute engine time.
  permit(token,edge,from,to,time,physical){
-  const p=from?.parameters||{},link=linkKey(edge),key=JSON.stringify([link,token.id]);
-  const offline=Number(p.communicationFault)===1||Number(to?.parameters?.communicationFault)===1;
+  const p=from?.parameters||{},offline=Number(p.communicationFault)===1||Number(to?.parameters?.communicationFault)===1;
+  if(!this.transfers.size&&!controlEnabled(from)&&!offline)return physical;
+  const link=linkKey(edge),key=JSON.stringify([link,token.id]);
   if(!controlEnabled(from)&&!offline&&!this.transfers.has(key))return physical;
   let record=this.transfers.get(key);
   if(!record){record={key,link,productId:token.id,sourceId:edge.from,targetId:edge.to,requestedAt:time,phase:'requested',stableSince:null,warned:false};this.transfers.set(key,record);this.event('plc-request',record,time);}
@@ -46,6 +47,8 @@ export class ControlSignals {
   }
  }
  sample(id,raw,time,p={}){
+  const cached=this.sampleCache.get(id);
+  if(cached&&Object.keys(raw).length===Object.keys(cached.input).length&&Object.keys(raw).every(key=>cached.input[key]===raw[key])&&['entryOccupied','exitOccupied'].every(name=>cached.result[name]===Boolean(raw[name])&&!cached.result[name+'Rising']&&!cached.result[name+'Falling']))return cached.result;
   const result={...raw,raw:{entryOccupied:raw.entryOccupied,exitOccupied:raw.exitOccupied}};
   for(const name of ['entryOccupied','exitOccupied']){
    const key=JSON.stringify([id,name]);let channel=this.sensors.get(key);
@@ -56,6 +59,7 @@ export class ControlSignals {
    if(channel.value!==value&&time+1e-9>=sampledAt){channel.rising=value;channel.falling=!value;channel.value=value;this.emit('sensor-signal-changed',{equipmentId:id,sensor:name,value,signalTime:time});}
    result[name]=channel.value;result[name+'Rising']=channel.rising;result[name+'Falling']=channel.falling;
   }
+  this.sampleCache.set(id,{input:{...raw},result});
   return result;
  }
  hasTimedWork(time,nodes,reliability){

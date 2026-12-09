@@ -29,6 +29,10 @@ export function designConveyorDriveSystem(item,cargoSpec={},options={}){
  logs.push({cause:'표준 모터·감속기 또는 기계 허용조건 내 설계 불가',action:'기계 사양/속도/물류 조건 검토',impact:`최대 ${sections.length}개 구간까지 검토`});return{status:'review',sections,logs,iterations,initialSectionCount:minimum,finalSectionCount:sections.length};
 }
 
+const sectionPlanCache=new WeakMap();
 export function planConveyorDriveSections(item,cargoSpec={},options={}){
- return designConveyorDriveSystem(item,cargoSpec,options).sections;
+ if(!item||typeof item!=='object')return [];
+ const key=JSON.stringify([item.id,item.type,item.parameters,cargoSpec,options]);
+ const previous=sectionPlanCache.get(item);if(previous?.key===key)return previous.sections;
+ const sections=designConveyorDriveSystem(item,cargoSpec,options).sections;sectionPlanCache.set(item,{key,sections});return sections;
 }
